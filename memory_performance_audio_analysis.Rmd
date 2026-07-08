@@ -1,0 +1,407 @@
+---
+title: "Memory Performance Under Varying Audio Conditions"
+author: "BORA ANIK"
+date: "2026-03-15"
+output: 
+  html_document:
+    toc: true
+    toc_float: true 
+    number_sections: true
+    theme: cosmo
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Introduction
+
+Understanding how different environments influence human performance is an important part of experimental design and statistical analysis. This project investigates whether background music affects short-term memory performance by analyzing how participants completed a standardized memory-matching task under three different audio conditions: silence, calming music, and loud rock music.
+
+Unlike many analytics projects that rely on publicly available datasets, this study involved designing the experiment, recruiting participants, collecting the data, and performing the statistical analysis from start to finish. A Randomized Complete Block Design (RCBD) was used, since everyone naturally performs differently on memory tasks, each participant completed all three conditions. This allows the analysis to isolate the effect of the music rather than differences between individuals.
+
+The analysis was completed in R using ANOVA, Bonferroni-adjusted pairwise comparisons, and model diagnostic testing. Beyond the statistical results, this project demonstrates the complete analytical workflow—from experimental design and primary data collection to data preparation, statistical modelling, and interpretation of the findings.
+
+# Research Question
+
+Does background music significantly influence short-term memory performance during a standardized memory task?
+
+# Why this Project Matters
+
+This project demonstrates the complete experimental analytics process, from designing the experiment and collecting primary data to performing statistical analysis and interpreting the results. Although the experiment focuses on memory performance, the same methodology is widely used across healthcare, manufacturing, product development, agriculture, and A/B testing.
+
+# Dataset
+
+The dataset was collected specifically for this study and was not obtained from a public source. Thirty participants completed the same memory-matching task under three randomized audio conditions: silence, calming music, and loud rock music.
+
+The primary response variable was the number of misses recorded during each trial, while the total number of moves was collected as a secondary measure of performance. Demographic information and audio playback details were also recorded during data collection. \# Experimental Design A Randomized Complete Block Design (RCBD) was used for this experiment. Each participant completed the memory task under all three audio conditions, allowing every participant to serve as their own block. This design controls for natural differences in memory ability between individuals while isolating the effect of the treatment conditions.
+
+To reduce bias, the order of the audio conditions was randomized for every participant before data collection.
+
+# Project Workflow
+
+The project followed the analytical workflow below:
+
+1.  Design the experiment
+2.  Recruit participants
+3.  Collect and organize the data
+4.  Clean and prepare the dataset
+5.  Perform exploratory data analysis
+6.  Fit the RCBD ANOVA model
+7.  Conduct Bonferroni-adjusted pairwise comparisons
+8.  Validate model assumptions
+9.  Interpret the results and discuss findings
+
+# Load Packages
+
+```{r load-packages}
+library(tidyverse)
+library(readxl)
+library(janitor)
+library(here)
+library(emmeans)
+library(broom)
+library(knitr)
+library(kableExtra)
+library(gt)
+library(performance)
+```
+
+If any of the packages given you an error, install each package that gives you the error with the simple command on your console $\textit{install.packages("_")}$.
+
+# Import Data
+
+```{r import-data}
+memory_raw <- read_excel(
+  here("data", "raw", "memory_performance_raw.xlsx")
+  )
+```
+
+# Data Inspection
+
+```{r inspect-data}
+glimpse(memory_raw)
+```
+
+## check the dimensions
+
+```{r dimensions}
+dim(memory_raw)
+```
+
+```{r variable-names}
+names(memory_raw)
+```
+
+```{r preview-data}
+head(memory_raw)
+```
+
+Seems that everything uploaded properly. we can continue to data cleaning.
+
+# Data Cleaning
+
+```{r clean-colum-names}
+memory_clean <- memory_raw |>
+  janitor::clean_names()
+names(memory_clean)
+```
+
+Now we rename the columns
+
+```{r rename-columns}
+memory_clean <- memory_clean |>
+  rename(
+    random_order = please_choose_your_random_order,
+    
+    no_music_misses = no_music_misses_example_12,
+    no_music_moves = no_music_moves_example_28,
+    
+    soft_music_misses = soft_music_misses_example_12,
+    soft_music_moves = soft_music_moves_example_28,
+    
+    rock_music_misses = rock_music_misses_example_12,
+    rock_music_moves = rock_music_moves_example_28,
+    
+    audio_device = did_you_use_headphones_or_speakers,
+    
+    music_preference = are_you_a_music_lover_or_a_non_music_lover,
+    
+    comments = any_issues_during_the_experiment_example_prompt_interruptions_technical_issues_or_distractions
+  )
+```
+
+We remove the unnecessary columns,
+
+```{r remove-unnecessary-columns}
+memory_clean <- memory_clean |>
+  select(
+    -timestamp,
+    -i_understand_this_is_short_class_experiment_and_i_voluntarily_agree_to_participate,
+    -column_13
+  )
+```
+
+```{r check-cleaned-columns}
+names(memory_clean)
+```
+
+```{r row-clean-up-1}
+nrow(memory_clean)
+```
+
+```{r row-clean-up-2}
+memory_clean |>
+  select(participant, random_order, no_music_misses) |>
+  print(n = Inf)
+```
+
+```{r row-clean-up-3}
+memory_clean <- memory_clean |>
+  filter(!is.na(random_order))
+nrow(memory_clean)
+```
+
+```{r add-participant-id}
+memory_clean <- memory_clean |>
+  mutate(
+    participant = row_number()
+  )
+head(memory_clean)
+```
+
+```{r memory-long-1}
+memory_long <- memory_clean |>
+  pivot_longer(
+    cols = c(
+      no_music_misses,
+      no_music_moves,
+      soft_music_misses,
+      soft_music_moves,
+      rock_music_misses,
+      rock_music_moves
+    ),
+    names_to = c("treatment", ".value"),
+    names_pattern = "(.*)_(misses|moves)"
+  )
+
+glimpse(memory_long)
+```
+
+```{r memory-long-2}
+memory_long <- memory_long |>
+  mutate(
+    treatment = factor(
+      treatment,
+      levels = c("no_music", "soft_music", "rock_music"),
+      labels = c("No Music", "Soft Music", "Rock Music")
+    )
+  )
+```
+
+```{r memory-long-3}
+memory_long <- memory_long |> 
+  mutate(
+    participant = factor(participant),
+    gender = factor(gender),
+    age_group = factor(age_group),
+    audio_device = factor(audio_device),
+    music_preference = factor(music_preference)
+  )
+
+memory_long <- memory_long |>
+  select(-comments)
+
+glimpse(memory_long)
+
+
+```
+
+```{r data-cleaning-final}
+write.csv(
+  memory_long,
+  here("data", "cleaned", "memory_performance_clean.csv")
+)
+```
+
+# Exploratory Data Analysis
+
+Before we go through with the treatment summaries, lets make sure all data cleaning is in order;
+
+```{r EDA-sum-memory-long}
+summary(memory_long)
+```
+
+```{r EDA-check-col-sums}
+colSums(is.na(memory_long))
+
+```
+
+Now, the Treatment Summary,
+
+```{r treatment-summary}
+treatment_summary <- memory_long |>
+  group_by(treatment) |>
+  summarise(
+    n = n(),
+    mean_misses = mean(misses),
+    sd_misses = sd(misses),
+    median_misses = median(misses),
+    min_misses = min(misses),
+    max_misses = max(misses),
+    mean_moves = mean(moves),
+    sd_moves = sd(moves)
+  )
+
+treatment_summary
+```
+
+```{r boxplot-misses, fig.width=8, fig.height=5}
+ggplot(memory_long,
+       aes(x = treatment,
+           y = misses)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.15,
+              alpha = 0.6,
+              size = 2) +
+  labs(
+    title = "Memory Misses by Audo Condition",
+    x = "Audio Condition",
+    y = "Number of Misses"
+  ) + 
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5)
+  )
+```
+
+# Randomized Complete Block Design
+
+Going back, our main objective of this study is to test whether the mean umber of misses differs across the three background music conditions.Let $\mu_{\text{No Music}}, \mu_{\text{Soft Music}}, \mu_{\text{Rock Music}}$ be means for the number of misses for the participants across all treatment conditions. Therefore, we get the following Hypotheses: 
+$$ H_{0}: \mu_{\text{No Music}} = \mu_{\text{Soft Music}}= \mu_{\text{Rock Music}$$
+
+$$H_{A}: \text{ at least one treatment mean varies}$$
+
+## Fit the Model
+
+The model will be as follows;
+
+$$    Y_{ij} = \mu +\tau _{i} + \beta_{j} + \epsilon{ij}  $$
+
+where: - \$Y\_{ij} = \$number of misses - \$\mu = \$ overall mean - \$\tau = \$ treatment effect (music condition) - \$\beta\*{j} = \$ participant effect (block effect) - \$\*\epsilon{ij} = \$ random error
+
+```{r fit-model}
+rcbd_model <- aov(
+  misses ~ treatment + participant,
+  data = memory_long
+)
+summary(rcbd_model)
+```
+Based on the RBCD ANOVA conducted above, the F-statistic states: $F(2,58) = 4.536$, and the P-value states: $p = 0.0148$. Since $0.0148< 0.05$, we reject the null hypothesis, because there is statistically significant evidence that at least one audio condition produced a different level memory performance compared to the others.
+
+Now, when we look art the participants effect we see, $p = 6.68e-05$ which is evidence that the participant effect is extremely significant. in simpler terms, there is statistical evidence that people perform differently on memory tasks. Some people are simply better at the game than others, which supports our choice of using an RCBD.
+
+
+# Post-hoc Analysis
+
+## Estimated Marginal Means
+
+```{r estimated-marginal-means}
+emm <- emmeans(rcbd_model, ~ treatment)
+
+emm
+```
+
+
+```{r bonferroni-pairwise-comparison}
+bonferroni_results <- pairs(
+  emm, 
+  adjust = "bonferroni"
+)
+bonferroni_results
+```
+```{r confint}
+confint(bonferroni_results)
+```
+
+```{r save-data-bpc}
+emm_table <- as.data.frame(emm)
+
+bonferroni_table <- as.data.frame(bonferroni_results)
+```
+
+Based on the Bonferroni-adjusted pairwise comparison, indicated that participants made significantly more memory errors during the rock Music condition that during the No Music condition ($p=0.0117$). No statistically significant differences were observed between the No Music and Soft Music conditions ($p = 0.5374$), or between the Soft Music and Rock Music conditions ($p=0.3146$).
+
+The boxplot suggested that Rock Music  had the highest median. The estimated marginal means showed Rock Music $= 12.47$ misses, the Bonferroni confirmed Rock Music > No Music, Everything is consistent.
+
+# Model Diagnostics
+
+```{r model-diagnostics}
+par(mfrow = c(2, 2))
+
+plot(rcbd_model)
+
+par(mfrow = c(1, 1))
+```
+the plots all look like everything is in order. 
+
+# Shapiro-Wilk Normailty Test
+
+```{r shapiro-test}
+shapiro.test(residuals(rcbd_model))
+```
+The Shapiro-Wilk test did not detect a statistically significant departure from normality ($p > 0.05$). Therefore, the residuals were considered approximately normally distributed, supporting the assumptions of the RCBD ANOVA.
+
+There is no Statistically significant evidence that the model residuals deviate from normality. Combined with Q-Q plot, the normality assumption appears to be reasonably satisfied.
+
+# Key Findings
+- Background audio significantly influenced memory performance.
+- Rock Music produced significantly more memory errors than silence.
+- No significant difference was observed between silence and soft music.
+- Participant variability was substantial, supporting the use of an RCBD.
+
+```{r save-boxplot, include=FALSE}
+
+boxplot_misses <- ggplot(memory_long,
+                         aes(x = treatment,
+                             y = misses)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.15,
+              alpha = 0.6,
+              size = 2) +
+  labs(
+    title = "Memory Performance by Audio Condition",
+    x = "Audio Condition",
+    y = "Memory Misses"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5)
+  )
+
+ggsave(
+  filename = "images/boxplot-misses.png",
+  plot = boxplot_misses,
+  width = 8,
+  height = 5,
+  dpi = 300
+)
+
+```
+
+# Discussion
+
+What does this actually mean?
+
+Why might rock music increase cognitive load?
+
+why might soft music not differ significantly from silence?
+
+what are the limitations?
+
+# Conclusion
+
+
+# Session Information
+
+
