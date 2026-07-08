@@ -1,6 +1,6 @@
 ---
 title: "Memory Performance Under Varying Audio Conditions"
-author: "BORA ANIK"
+author: "Bora Anik"
 date: "2026-03-15"
 output: 
   html_document:
@@ -11,20 +11,23 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
+  )
 ```
 
 # Introduction
 
-Understanding how different environments influence human performance is an important part of experimental design and statistical analysis. This project investigates whether background music affects short-term memory performance by analyzing how participants completed a standardized memory-matching task under three different audio conditions: silence, calming music, and loud rock music.
+Understanding how environmental factors influence cognitive performance is an important area of experimental design and statistical analysis. This project investigates whether background audio affects short-term memory performance by measuring participant performance on a standardized memory-matching task completed under three different listening conditions: silence, soft background music, and loud rock music.
 
-Unlike many analytics projects that rely on publicly available datasets, this study involved designing the experiment, recruiting participants, collecting the data, and performing the statistical analysis from start to finish. A Randomized Complete Block Design (RCBD) was used, since everyone naturally performs differently on memory tasks, each participant completed all three conditions. This allows the analysis to isolate the effect of the music rather than differences between individuals.
+Unlike many analytics projects that rely on publicly available datasets, this study involved designing the experiment, recruiting participants, collecting the data, and performing the statistical analysis from start to finish. A Randomized Complete Block Design (RCBD) was used because individuals naturally differ in their memory performance. Each participant therefore completed all three treatment conditions and served as their own block, allowing the analysis to isolate the effect of the audio condition while controlling for participant-to-participant variability.
 
-The analysis was completed in R using ANOVA, Bonferroni-adjusted pairwise comparisons, and model diagnostic testing. Beyond the statistical results, this project demonstrates the complete analytical workflow—from experimental design and primary data collection to data preparation, statistical modelling, and interpretation of the findings.
+The analysis was completed in R using ANOVA, Bonferroni-adjusted pairwise comparisons, and model diagnostic testing. Beyond the statistical results, this project demonstrates the complete analytical workflow—from experimental design and primary data collection to data preparation, statistical modelling, and interpretation of the findings. All analyses, tables, and figures presented in this report are generated directly from the raw dataset using a fully reproducible R Markdown workflow.
 
-# Research Question
 
-Does background music significantly influence short-term memory performance during a standardized memory task?
+> **Research Question** : Does background music significantly influence short-term memory performance during a standardized memory-matching task?
 
 # Why this Project Matters
 
