@@ -15,16 +15,24 @@ The analysis uses a Randomized Complete Block Design (RCBD), ANOVA, Bonferroni-a
 
 ---
 
+## Results Preview
+
+The figure below summarizes memory performance across the three audio conditions.
+
+![Memory Misses by Audio Condition](images/boxplot-misses.png)
+
+---
+
 ## Why This Project?
 Most analytics portfolio focus on analyzing existing datasets.
 
 This project demonstrates a broader analytical skill set by covering the complete experimental workflow:
-- Designinh a cotrolled experiment
+- Designing a controlled experiment
 - Collecting primary data
 - Cleaning and transforming raw data
 - Performing statistical modelling
 - Validating model assumptions
-- Intrpreting results
+- Interpreting results
 - Communicating findings
 
 This mirrors many real-world analytics projects where data must first be generated, validated, and prepared before meaningful analysis can begin.
