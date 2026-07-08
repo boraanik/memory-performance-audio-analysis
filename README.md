@@ -17,35 +17,13 @@ The analysis uses a Randomized Complete Block Design (RCBD), ANOVA, Bonferroni-a
 
 ## Results Preview
 
-The figure below summarizes memory performance across the three audio conditions.
-
+The figure below summarizes the distribution of memory misses across the three experimental audio conditions. Individual participant observations are overlaid to illustrate within-group variability.
 ![Memory Misses by Audio Condition](images/boxplot-misses.png)
 
 ---
 
-## Workflow Diagram
-Research Question
-        ↓
-Experimental Design (RCBD)
-        ↓
-Data Collection
-        ↓
-Data Cleaning
-        ↓
-Exploratory Data Analysis
-        ↓
-RCBD ANOVA
-        ↓
-Bonferroni Pairwise Comparisons
-        ↓
-Model Diagnostics
-        ↓
-Interpretation & Conclusions
-
----
-
 ## Why This Project?
-Most analytics portfolio focus on analyzing existing datasets.
+Most analytics portfolios focus on analyzing existing datasets.
 
 This project demonstrates a broader analytical skill set by covering the complete experimental workflow:
 - Designing a controlled experiment
@@ -61,7 +39,8 @@ This mirrors many real-world analytics projects where data must first be generat
 ---
 
 ## Research Question
-Does background music significantly influence short-term memory performance during a standardized memory-matching task?
+
+> Does background music significantly influence short-term memory performance during a standardized memory-matching task?
 
 ---
 
@@ -75,12 +54,12 @@ The experiment was conducted using a **Randomized Complete Block Design (RCBD)**
   - Rock Music (with a volume level at 100 %)
 - Every participant completed all three conditions
 - Participants served as blocks to account for differences in baseline memory ability
-- Treatment order was randomized to reduc learning effects
+- Treatment order was randomized to reduce learning effects
 
-Primary Response Variable:
+**Primary Response Variable**:
 - Number of misses
 
-Secondary Response Variable:
+**Secondary Response Variable**:
 - Number of moves
 
 ---
@@ -172,8 +151,8 @@ This project was developed using **R (Version 4.x)** and **Rstudio (Version 2026
 git clone https://github.com/boraanik/memory-performance-audio-analysis.git
 ```
 
-### Install Required Packaged
-the project uses the following R packages:
+### Install Required Packages
+The project uses the following R packages:
 - tidyverse
 - readxl
 - janitor
@@ -187,15 +166,15 @@ the project uses the following R packages:
 ### Project Workflow Directory
 
 1. Open the project in **RStudio**.
-2. Ensure the raw excel file located in the 'data/raw/'.
-3. Open the R Markdown file located in the 'report/' directory.
+2. Ensure the raw Excel file located in the 'data/raw/'.
+3. Open 'memory_performance_audio_analysis.rmd' located in the project root.
 4. knit the document to reproduce the complete analysis, including:
    - Data import
    - Data cleaning
    - Exploratory Data Analysis (EDA)
    - RCBD ANOVA
    - Bonferroni-adjusted pairwise comparisons
-   - model diagnostics
+   - Model diagnostics
    - Final statistical interpretation
 All tables and figures are generated directly from the raw data during execution.
 
@@ -243,3 +222,7 @@ Several opportunities exist to extend this analysis:
 - R Programming
 - Reproducible Research
 - Git & GitHub
+
+## Acknowledgements
+
+This project was originally inspired by an experimental design assignment completed as part of a university statistics course. The repository has since been rebuilt to improve reproducibility, documentation, statistical methodology, and project organization for portfolio purposes.
