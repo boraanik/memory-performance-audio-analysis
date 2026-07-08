@@ -23,6 +23,27 @@ The figure below summarizes memory performance across the three audio conditions
 
 ---
 
+## Workflow Diagram
+Research Question
+        ↓
+Experimental Design (RCBD)
+        ↓
+Data Collection
+        ↓
+Data Cleaning
+        ↓
+Exploratory Data Analysis
+        ↓
+RCBD ANOVA
+        ↓
+Bonferroni Pairwise Comparisons
+        ↓
+Model Diagnostics
+        ↓
+Interpretation & Conclusions
+
+---
+
 ## Why This Project?
 Most analytics portfolio focus on analyzing existing datasets.
 
@@ -163,7 +184,7 @@ the project uses the following R packages:
 - kableExtra
 - gt
 
-### Project Workflow
+### Project Workflow Directory
 
 1. Open the project in **RStudio**.
 2. Ensure the raw excel file located in the 'data/raw/'.
