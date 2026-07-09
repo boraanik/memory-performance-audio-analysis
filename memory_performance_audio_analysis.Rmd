@@ -2,10 +2,12 @@
 title: "Memory Performance Under Varying Audio Conditions"
 author: "Bora Anik"
 date: "2026-03-15"
-output: 
+output:
+  pdf_document:
+    toc: true
   html_document:
     toc: true
-    toc_float: true 
+    toc_float: true
     number_sections: true
     theme: cosmo
 ---
@@ -26,7 +28,6 @@ Unlike many analytics projects that rely on publicly available datasets, this st
 
 The analysis was completed in R using ANOVA, Bonferroni-adjusted pairwise comparisons, and model diagnostic testing. Beyond the statistical results, this project demonstrates the complete analytical workflow—from experimental design and primary data collection to data preparation, statistical modelling, and interpretation of the findings. All analyses, tables, and figures presented in this report are generated directly from the raw dataset using a fully reproducible R Markdown workflow.
 
-
 > **Research Question** : Does background music significantly influence short-term memory performance during a standardized memory-matching task?
 
 # Why this Project Matters
@@ -40,6 +41,40 @@ The dataset was collected specifically for this study and was not obtained from 
 The primary response variable was the number of misses recorded during each trial, while the total number of moves was collected as a secondary measure of performance. Demographic information and audio playback details were also recorded during data collection. \# Experimental Design A Randomized Complete Block Design (RCBD) was used for this experiment. Each participant completed the memory task under all three audio conditions, allowing every participant to serve as their own block. This design controls for natural differences in memory ability between individuals while isolating the effect of the treatment conditions.
 
 To reduce bias, the order of the audio conditions was randomized for every participant before data collection.
+
+## Experimental Materials
+
+To ensure consistency across participants, every participant completed the experiment using the same online memory-matching game and the same audio recordings. The only experimental factor that varied between trials was the background audio condition.
+
+### Memory Task
+
+Participants completed a standardized online memory-matching game consisting of 12 cards. The objective was to match all card pairs while minimizing the number of incorrect selections (misses). The same game was used for every participant throughout the experiment.
+
+**Memory Game:**
+> <https://www.helpfulgames.com/subjects/brain-training/memory.html>
+> All conditions for the game attempts are completed using the **24-card Puzzle**.
+
+### Audio Conditions
+
+Three listening conditions were evaluated:
+
+- **No Music** (Silence)
+- **Soft Music** (50% system volume)
+- **Rock Music** (100% system volume)
+
+All participants listened to the same audio recordings for the Soft Music and Rock Music conditions.
+
+
+**Soft Music**
+<https://www.youtube.com/watch?v=KUwv5dpdj4Q>
+
+
+**Rock Music**
+<https://www.youtube.com/watch?v=RDMuGhXYIG4>
+
+### Randomization Procedure
+
+To reduce potential learning and order effects, the sequence of the three treatment conditions was randomized for each participant before data collection. A predefined randomization schedule was generated using the outcome of a six-sided die, with each possible result corresponding to one of the six possible treatment orders. Consequently, participants completed the same experiment but in different randomized sequences.
 
 # Project Workflow
 
@@ -82,12 +117,15 @@ memory_raw <- read_excel(
 
 # Data Inspection
 
+Before cleaning the dataset, the raw data are inspected to verify that the import was successful and that the dataset contains the expected variables, dimensions, and observation structure. This preliminary inspection helps identify potential issues before any transformations are performed.
+
 ```{r inspect-data}
 glimpse(memory_raw)
 ```
 
-## check the dimensions
+## Verify Data Structure
 
+The following outputs summarize the structure of the imported dataset.
 ```{r dimensions}
 dim(memory_raw)
 ```
@@ -100,17 +138,24 @@ names(memory_raw)
 head(memory_raw)
 ```
 
-Seems that everything uploaded properly. we can continue to data cleaning.
+The inspection confirms that the dataset was imported successfully, with the expected variables and observations available for preprocessing.
 
 # Data Cleaning
 
+The raw dataset contains automatically generated variable names exported from the online survey platform. Before analysis, the dataset is cleaned and standardized to improve readability, ensure consistent naming conventions, and prepare the data for statistical analysis.
+
+The first step standardizes all variable names using `janitor::clean_names()`, converting them to lowercase snake_case formatting. This simplifies subsequent data manipulation and reduces the likelihood of naming inconsistencies.
 ```{r clean-colum-names}
 memory_clean <- memory_raw |>
   janitor::clean_names()
 names(memory_clean)
 ```
 
-Now we rename the columns
+```{r inspect-data-again}
+glimpse(memory_raw)
+```
+
+Several survey-generated variable names are lengthy and difficult to interpret. The variables are renamed using concise, descriptive labels to improve code readability while preserving their original meaning.
 
 ```{r rename-columns}
 memory_clean <- memory_clean |>
@@ -134,7 +179,7 @@ memory_clean <- memory_clean |>
   )
 ```
 
-We remove the unnecessary columns,
+Variables that are not required for the statistical analysis, such as timestamps, consent confirmations, and empty survey fields, are removed to simplify the analytical dataset.
 
 ```{r remove-unnecessary-columns}
 memory_clean <- memory_clean |>
@@ -145,9 +190,13 @@ memory_clean <- memory_clean |>
   )
 ```
 
+The updated variable names are inspected to verify that the renaming process was completed successfully.
+
 ```{r check-cleaned-columns}
 names(memory_clean)
 ```
+
+The dataset is inspected for incomplete survey responses before assigning participant identifiers. Responses without a randomized treatment order correspond to incomplete submissions and are removed from the analytical dataset.
 
 ```{r row-clean-up-1}
 nrow(memory_clean)
@@ -164,6 +213,9 @@ memory_clean <- memory_clean |>
   filter(!is.na(random_order))
 nrow(memory_clean)
 ```
+The cleaned dataset now contains only complete participant responses and is ready for participant identification.
+
+Each participant completed all three treatment conditions. A unique participant identifier is therefore created so that individuals can be treated as blocks in the Randomized Complete Block Design (RCBD).
 
 ```{r add-participant-id}
 memory_clean <- memory_clean |>
@@ -172,6 +224,8 @@ memory_clean <- memory_clean |>
   )
 head(memory_clean)
 ```
+
+The dataset is converted from wide format to long format so that each row represents a single participant-treatment observation. This structure is required for the RCBD ANOVA and simplifies grouped analyses and visualization.
 
 ```{r memory-long-1}
 memory_long <- memory_clean |>
@@ -191,6 +245,8 @@ memory_long <- memory_clean |>
 glimpse(memory_long)
 ```
 
+Categorical variables are converted to factors to ensure that R correctly treats them as categorical predictors during statistical modelling.
+
 ```{r memory-long-2}
 memory_long <- memory_long |>
   mutate(
@@ -202,6 +258,7 @@ memory_long <- memory_long |>
   )
 ```
 
+The free-text comments field is removed from the analytical dataset because it is not used in the quantitative analysis.
 ```{r memory-long-3}
 memory_long <- memory_long |> 
   mutate(
@@ -220,6 +277,8 @@ glimpse(memory_long)
 
 ```
 
+A cleaned version of the dataset is exported to the `data/cleaned` directory. Saving the processed dataset improves reproducibility by separating the raw data from the analysis-ready data used throughout the remainder of the project.
+
 ```{r data-cleaning-final}
 write.csv(
   memory_long,
@@ -229,18 +288,20 @@ write.csv(
 
 # Exploratory Data Analysis
 
-Before we go through with the treatment summaries, lets make sure all data cleaning is in order;
+Before fitting the statistical model, it's important to explore the cleaned dataset and make sure everything is ready for analysis. This includes checking for missing values, summarizing the data, and visualizing the distribution of the response variable across the three treatment conditions.
 
+The cleaned dataset is first summarized to verify that all variables were imported correctly and that no unexpected values remain after the data cleaning process.
 ```{r EDA-sum-memory-long}
 summary(memory_long)
 ```
 
+The missing values are checked before moving forward with the statistical analysis to ensure that the dataset is complete.
 ```{r EDA-check-col-sums}
 colSums(is.na(memory_long))
 
 ```
 
-Now, the Treatment Summary,
+Next, summary statistics are calculated for each treatment group. These provide an initial look at how memory performance differs across the three audio conditions before performing the formal statistical tests.
 
 ```{r treatment-summary}
 treatment_summary <- memory_long |>
@@ -258,6 +319,8 @@ treatment_summary <- memory_long |>
 
 treatment_summary
 ```
+
+The boxplot below provides a visual comparison of memory misses across the three treatment conditions. Individual participant observations are also included to better illustrate the spread of the data within each group.
 
 ```{r boxplot-misses, fig.width=8, fig.height=5}
 ggplot(memory_long,
@@ -278,20 +341,36 @@ ggplot(memory_long,
   )
 ```
 
-# Randomized Complete Block Design
+# Randomized Complete Block Design (RCBD) ANOVA
 
-Going back, our main objective of this study is to test whether the mean umber of misses differs across the three background music conditions.Let $\mu_{\text{No Music}}, \mu_{\text{Soft Music}}, \mu_{\text{Rock Music}}$ be means for the number of misses for the participants across all treatment conditions. Therefore, we get the following Hypotheses: 
-$$ H_{0}: \mu_{\text{No Music}} = \mu_{\text{Soft Music}}= \mu_{\text{Rock Music}$$
+The primary objective of this analysis is to determine whether the average number of memory misses differs across the three background audio conditions. Since every participant completed all three treatments, a Randomized Complete Block Design (RCBD) ANOVA is used to account for differences in baseline memory performance between participants.
+$$
+H_0:\;
+\mu_{\text{No Music}}
+=
+\mu_{\text{Soft Music}}
+=
+\mu_{\text{Rock Music}}
+$$
 
-$$H_{A}: \text{ at least one treatment mean varies}$$
+$$
+H_A:\;
+\text{At least one treatment mean differs.}
+$$
 
 ## Fit the Model
+The RCBD ANOVA model used in this analysis is:
 
-The model will be as follows;
+$$    Y_{ij} = \mu +\tau _{i} + \beta_{j} + \epsilon_{ij}  $$
+where:
 
-$$    Y_{ij} = \mu +\tau _{i} + \beta_{j} + \epsilon{ij}  $$
+- \(Y_{ij}\) = Number of memory misses for participant \(j\) under treatment \(i\)
+- \(\mu\) = Overall mean
+- \(\tau_i\) = Treatment effect
+- \(\beta_j\) = Participant (block) effect
+- \(\epsilon_{ij}\) = Random error
 
-where: - \$Y\_{ij} = \$number of misses - \$\mu = \$ overall mean - \$\tau = \$ treatment effect (music condition) - \$\beta\*{j} = \$ participant effect (block effect) - \$\*\epsilon{ij} = \$ random error
+The RCBD ANOVA model is fitted using the number of memory misses as the response variable, the audio condition as the treatment effect, and participant as the blocking factor.
 
 ```{r fit-model}
 rcbd_model <- aov(
@@ -300,12 +379,14 @@ rcbd_model <- aov(
 )
 summary(rcbd_model)
 ```
-Based on the RBCD ANOVA conducted above, the F-statistic states: $F(2,58) = 4.536$, and the P-value states: $p = 0.0148$. Since $0.0148< 0.05$, we reject the null hypothesis, because there is statistically significant evidence that at least one audio condition produced a different level memory performance compared to the others.
 
-Now, when we look art the participants effect we see, $p = 6.68e-05$ which is evidence that the participant effect is extremely significant. in simpler terms, there is statistical evidence that people perform differently on memory tasks. Some people are simply better at the game than others, which supports our choice of using an RCBD.
+The RCBD ANOVA results indicate a statistically significant effect of background audio on memory performance (\(F(2,58)=4.536,\;p=0.0148\)). Since the p-value is less than the 0.05 significance level, the null hypothesis is rejected. These results provide statistical evidence that at least one audio condition produced a different average number of memory misses.
 
+The participant (block) effect was also highly significant (\(p < 0.001\)), indicating substantial differences in baseline memory performance between individuals. This supports the decision to use a Randomized Complete Block Design, since blocking successfully accounts for participant-to-participant variability and improves the precision of the treatment comparisons.
 
 # Post-hoc Analysis
+
+Because the RCBD ANOVA detected a significant treatment effect, post-hoc comparisons are performed to determine which audio conditions differ from one another. Estimated marginal means are calculated first, followed by Bonferroni-adjusted pairwise comparisons to control the family-wise error rate.
 
 ## Estimated Marginal Means
 
@@ -315,7 +396,6 @@ emm <- emmeans(rcbd_model, ~ treatment)
 emm
 ```
 
-
 ```{r bonferroni-pairwise-comparison}
 bonferroni_results <- pairs(
   emm, 
@@ -323,7 +403,10 @@ bonferroni_results <- pairs(
 )
 bonferroni_results
 ```
-```{r confint}
+
+Confidence intervals are calculated for each pairwise comparison to estimate the magnitude and uncertainty of the treatment differences.
+
+```{r bon-confint}
 confint(bonferroni_results)
 ```
 
@@ -333,11 +416,13 @@ emm_table <- as.data.frame(emm)
 bonferroni_table <- as.data.frame(bonferroni_results)
 ```
 
-Based on the Bonferroni-adjusted pairwise comparison, indicated that participants made significantly more memory errors during the rock Music condition that during the No Music condition ($p=0.0117$). No statistically significant differences were observed between the No Music and Soft Music conditions ($p = 0.5374$), or between the Soft Music and Rock Music conditions ($p=0.3146$).
+The Bonferroni-adjusted pairwise comparisons showed that participants made significantly more memory misses during the Rock Music condition than during the No Music condition (\(p = 0.0117\)). No statistically significant differences were observed between the No Music and Soft Music conditions (\(p = 0.5374\)) or between the Soft Music and Rock Music conditions (\(p = 0.3146\)).
 
-The boxplot suggested that Rock Music  had the highest median. The estimated marginal means showed Rock Music $= 12.47$ misses, the Bonferroni confirmed Rock Music > No Music, Everything is consistent.
+These findings are consistent with the exploratory analysis. The boxplot suggested that the Rock Music condition produced the highest number of memory misses, and the estimated marginal means showed that Rock Music had the highest adjusted mean (12.47 misses). The Bonferroni-adjusted comparisons confirmed that this difference was statistically significant only when compared with the No Music condition.
 
 # Model Diagnostics
+
+Before interpreting the results of the RCBD ANOVA, it is important to verify that the model assumptions are reasonably satisfied. Diagnostic plots and a Shapiro-Wilk normality test are used to assess the validity of the model.
 
 ```{r model-diagnostics}
 par(mfrow = c(2, 2))
@@ -346,18 +431,22 @@ plot(rcbd_model)
 
 par(mfrow = c(1, 1))
 ```
-the plots all look like everything is in order. 
 
-# Shapiro-Wilk Normailty Test
+The diagnostic plots do not indicate any major violations of the RCBD ANOVA assumptions. The residuals appear to be randomly distributed with no obvious patterns, the Normal Q-Q plot suggests that the residuals are approximately normally distributed, and no influential outliers or substantial departures from constant variance were observed.
 
+# Shapiro-Wilk Normality Test
+
+As a formal assessment of the normality assumption, a Shapiro-Wilk test is performed on the model residuals.
 ```{r shapiro-test}
 shapiro.test(residuals(rcbd_model))
 ```
+
 The Shapiro-Wilk test did not detect a statistically significant departure from normality ($p > 0.05$). Therefore, the residuals were considered approximately normally distributed, supporting the assumptions of the RCBD ANOVA.
 
-There is no Statistically significant evidence that the model residuals deviate from normality. Combined with Q-Q plot, the normality assumption appears to be reasonably satisfied.
+Combined with the diagnostic plots, these results suggest that the assumptions of the RCBD ANOVA are reasonably satisfied, supporting the validity of the statistical conclusions presented in this analysis.
 
 # Key Findings
+
 - Background audio significantly influenced memory performance.
 - Rock Music produced significantly more memory errors than silence.
 - No significant difference was observed between silence and soft music.
@@ -394,17 +483,22 @@ ggsave(
 
 # Discussion
 
-What does this actually mean?
+Despite these limitations, the project demonstrates how a well-designed experiment can be used to answer practical research questions using statistical methods. More importantly, it highlights the complete analytical workflow, from experimental design and data collection to data cleaning, visualization, statistical modelling, assumption checking, and interpretation. The same approach can be applied to many real-world problems where the objective is to compare treatments while accounting for differences between individuals.
 
-Why might rock music increase cognitive load?
+One possible explanation is that loud rock music made it more difficult for participants to stay focused on remembering the card locations. Since the memory game requires concentration, the louder and more stimulating music may have acted as a distraction, leading to more memory misses. In comparison, the soft background music may not have been distracting enough to noticeably change performance compared with completing the task in silence.
 
-why might soft music not differ significantly from silence?
+One possible explanation is that loud rock music made it more difficult for participants to stay focused on remembering the card locations. Since the memory game requires concentration, the louder and more stimulating music may have acted as a distraction, leading to more memory misses. In comparison, the soft background music may not have been distracting enough to noticeably change performance compared with completing the task in silence.
 
-what are the limitations?
+There are also a few limitations that should be considered when interpreting these results. The study included only 30 participants, which means the findings may not fully represent a larger population. In addition, participants completed the experiment using their own devices and in different environments. Although everyone used the same game and audio recordings, factors such as background noise, headphone quality, or other distractions could not be completely controlled.
 
 # Conclusion
 
+This project investigated whether background audio influences short-term memory performance using a Randomized Complete Block Design (RCBD). After accounting for differences in memory ability between participants, the analysis found that background audio had a statistically significant effect on memory performance. In particular, participants made more memory misses while listening to Rock Music compared with completing the task in silence.
+
+Beyond the statistical findings, this project demonstrates the complete analytical workflow involved in a real experimental study. From designing the experiment and collecting primary data to cleaning the dataset, performing statistical analysis, validating model assumptions, and interpreting the results, the project highlights practical skills that are widely used in data analytics and experimental research.
 
 # Session Information
 
-
+```{r session-info}
+sessionInfo()
+```
