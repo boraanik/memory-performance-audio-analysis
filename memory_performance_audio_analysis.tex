@@ -1,0 +1,868 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{anyfontsize}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Memory Performance Under Varying Audio Conditions},
+  pdfauthor={Bora Anik},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Memory Performance Under Varying Audio Conditions}
+\author{Bora Anik}
+\date{2026-04-15}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{Introduction}\label{introduction}
+
+Understanding how environmental factors influence cognitive performance
+is an important area of experimental design and statistical analysis.
+This project investigates whether background audio affects short-term
+memory performance by measuring participant performance on a
+standardized memory-matching task completed under three different
+listening conditions: silence, soft background music, and loud rock
+music.
+
+Unlike many analytics projects that rely on publicly available datasets,
+this study involved designing the experiment, recruiting participants,
+collecting the data, and performing the statistical analysis from start
+to finish. A Randomized Complete Block Design (RCBD) was used because
+individuals naturally differ in their memory performance. Each
+participant therefore completed all three treatment conditions and
+served as their own block, allowing the analysis to isolate the effect
+of the audio condition while controlling for participant-to-participant
+variability.
+
+The analysis was completed in R using ANOVA, Bonferroni-adjusted
+pairwise comparisons, and model diagnostic testing. Beyond the
+statistical results, this project demonstrates the complete analytical
+workflow---from experimental design and primary data collection to data
+preparation, statistical modelling, and interpretation of the findings.
+All analyses, tables, and figures presented in this report are generated
+directly from the raw dataset using a fully reproducible R Markdown
+workflow.
+
+\begin{quote}
+\textbf{Research Question} : Does background music significantly
+influence short-term memory performance during a standardized
+memory-matching task?
+\end{quote}
+
+\section{Why this Project Matters}\label{why-this-project-matters}
+
+This project demonstrates the complete experimental analytics process,
+from designing the experiment and collecting primary data to performing
+statistical analysis and interpreting the results. Although the
+experiment focuses on memory performance, the same methodology is widely
+used across healthcare, manufacturing, product development, agriculture,
+and A/B testing.
+
+\section{Dataset}\label{dataset}
+
+The dataset was collected specifically for this study and was not
+obtained from a public source. Thirty participants completed the same
+memory-matching task under three randomized audio conditions: silence,
+calming music, and loud rock music.
+
+The primary response variable was the number of misses recorded during
+each trial, while the total number of moves was collected as a secondary
+measure of performance. Demographic information and audio playback
+details were also recorded during data collection. \# Experimental
+Design A Randomized Complete Block Design (RCBD) was used for this
+experiment. Each participant completed the memory task under all three
+audio conditions, allowing every participant to serve as their own
+block. This design controls for natural differences in memory ability
+between individuals while isolating the effect of the treatment
+conditions.
+
+To reduce bias, the order of the audio conditions was randomized for
+every participant before data collection.
+
+\subsection{Experimental Materials}\label{experimental-materials}
+
+To ensure consistency across participants, every participant completed
+the experiment using the same online memory-matching game and the same
+audio recordings. The only experimental factor that varied between
+trials was the background audio condition.
+
+\subsubsection{Memory Task}\label{memory-task}
+
+Participants completed a standardized online memory-matching game
+consisting of 12 cards. The objective was to match all card pairs while
+minimizing the number of incorrect selections (misses). The same game
+was used for every participant throughout the experiment.
+
+\textbf{Memory Game:} \textgreater{}
+\url{https://www.helpfulgames.com/subjects/brain-training/memory.html}
+\textgreater{} All conditions for the game attempts are completed using
+the \textbf{24-card Puzzle}.
+
+\subsubsection{Audio Conditions}\label{audio-conditions}
+
+Three listening conditions were evaluated:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{No Music} (Silence)
+\item
+  \textbf{Soft Music} (50\% system volume)
+\item
+  \textbf{Rock Music} (100\% system volume)
+\end{itemize}
+
+All participants listened to the same audio recordings for the Soft
+Music and Rock Music conditions.
+
+\textbf{Soft Music} \url{https://www.youtube.com/watch?v=KUwv5dpdj4Q}
+
+\textbf{Rock Music} \url{https://www.youtube.com/watch?v=RDMuGhXYIG4}
+
+\subsubsection{Randomization Procedure}\label{randomization-procedure}
+
+To reduce potential learning and order effects, the sequence of the
+three treatment conditions was randomized for each participant before
+data collection. A predefined randomization schedule was generated using
+the outcome of a six-sided die, with each possible result corresponding
+to one of the six possible treatment orders. Consequently, participants
+completed the same experiment but in different randomized sequences.
+
+\section{Project Workflow}\label{project-workflow}
+
+The project followed the analytical workflow below:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Design the experiment
+\item
+  Recruit participants
+\item
+  Collect and organize the data
+\item
+  Clean and prepare the dataset
+\item
+  Perform exploratory data analysis
+\item
+  Fit the RCBD ANOVA model
+\item
+  Conduct Bonferroni-adjusted pairwise comparisons
+\item
+  Validate model assumptions
+\item
+  Interpret the results and discuss findings
+\end{enumerate}
+
+\section{Load Packages}\label{load-packages}
+
+If any of the packages given you an error, install each package that
+gives you the error with the simple command on your console
+\texttt{install.packages("insert\_package\_here")}.
+
+After all packages are installed, proceed to import the data, followed
+by the inspection.
+
+\section{Data Inspection}\label{data-inspection}
+
+Before cleaning the dataset, the raw data are inspected to verify that
+the import was successful and that the dataset contains the expected
+variables, dimensions, and observation structure. This preliminary
+inspection helps identify potential issues before any transformations
+are performed.
+
+\subsection{Verify Data Structure}\label{verify-data-structure}
+
+The following outputs summarize the structure of the imported dataset.
+
+\subsubsection{Dimensions}\label{dimensions}
+
+The imported dataset contained 35 observations and 15 variables, which
+matched the expected structure of the raw survey responses.
+
+\subsubsection{Variable Names}\label{variable-names}
+
+The variables included participant responses under each audio condition,
+demographic information, playback information, and administrative survey
+fields that were removed during the cleaning stage.
+
+\subsubsection{Preview of the Data}\label{preview-of-the-data}
+
+The raw dataset was inspected to verify that all survey responses had
+been imported correctly. The dataset initially contained 35 observations
+and 15 variables, including participant responses, demographic
+information, playback information, and administrative survey fields that
+were removed during the cleaning process.The inspection confirms that
+the dataset was imported successfully, with the expected variables and
+observations available for preprocessing.
+
+\section{Data Cleaning}\label{data-cleaning}
+
+The raw dataset contains automatically generated variable names exported
+from the online survey platform. Before analysis, the dataset is cleaned
+and standardized to improve readability, ensure consistent naming
+conventions, and prepare the data for statistical analysis.
+
+The first step standardizes all variable names using
+\texttt{janitor::clean\_names()}, converting them to lowercase
+snake\_case formatting. This simplifies subsequent data manipulation and
+reduces the likelihood of naming inconsistencies.
+
+\begin{verbatim}
+##  [1] "timestamp"                                                                                     
+##  [2] "i_understand_this_is_short_class_experiment_and_i_voluntarily_agree_to_participate"            
+##  [3] "please_choose_your_random_order"                                                               
+##  [4] "no_music_misses_example_12"                                                                    
+##  [5] "no_music_moves_example_28"                                                                     
+##  [6] "soft_music_misses_example_12"                                                                  
+##  [7] "soft_music_moves_example_28"                                                                   
+##  [8] "rock_music_misses_example_12"                                                                  
+##  [9] "rock_music_moves_example_28"                                                                   
+## [10] "did_you_use_headphones_or_speakers"                                                            
+## [11] "any_issues_during_the_experiment_example_prompt_interruptions_technical_issues_or_distractions"
+## [12] "age_group"                                                                                     
+## [13] "gender"                                                                                        
+## [14] "are_you_a_music_lover_or_a_non_music_lover"                                                    
+## [15] "column_13"
+\end{verbatim}
+
+\begin{verbatim}
+## Rows: 35
+## Columns: 15
+## $ Timestamp                                                                                                <dttm> ~
+## $ `I understand this is short class experiment and I voluntarily agree to participate.`                    <chr> ~
+## $ `Please choose your random order.`                                                                       <chr> ~
+## $ `No Music -- Misses\n\nExample: 12`                                                                      <dbl> ~
+## $ `No Music -- Moves\n\nExample: 28`                                                                       <dbl> ~
+## $ `Soft Music -- Misses\n\nExample: 12`                                                                    <dbl> ~
+## $ `Soft Music -- Moves\n\nExample: 28`                                                                     <dbl> ~
+## $ `Rock Music -- Misses\n\nExample: 12`                                                                    <dbl> ~
+## $ `Rock Music -- Moves\n\nExample: 28`                                                                     <dbl> ~
+## $ `Did you use headphones or speakers?`                                                                    <chr> ~
+## $ `Any issues during the experiment?\n\nExample prompt: Interruptions, technical issues, or distractions.` <chr> ~
+## $ `Age Group`                                                                                              <chr> ~
+## $ Gender                                                                                                   <chr> ~
+## $ `Are you a Music Lover or a Non-Music Lover?`                                                            <chr> ~
+## $ `Column 13`                                                                                              <lgl> ~
+\end{verbatim}
+
+Several survey-generated variable names are lengthy and difficult to
+interpret. The variables are renamed using concise, descriptive labels
+to improve code readability while preserving their original meaning.
+
+Variables that are not required for the statistical analysis, such as
+timestamps, consent confirmations, and empty survey fields, are removed
+to simplify the analytical dataset.
+
+The updated variable names are inspected to verify that the renaming
+process was completed successfully.
+
+\begin{verbatim}
+##  [1] "random_order"      "no_music_misses"   "no_music_moves"   
+##  [4] "soft_music_misses" "soft_music_moves"  "rock_music_misses"
+##  [7] "rock_music_moves"  "audio_device"      "comments"         
+## [10] "age_group"         "gender"            "music_preference"
+\end{verbatim}
+
+Each participant completed all three treatment conditions. A unique
+participant identifier is therefore created so that individuals can be
+treated as blocks in the Randomized Complete Block Design (RCBD).
+
+\begin{verbatim}
+## # A tibble: 6 x 13
+##   random_order no_music_misses no_music_moves soft_music_misses soft_music_moves
+##   <chr>                  <dbl>          <dbl>             <dbl>            <dbl>
+## 1 (6) Rock Mu~              12             32                19               38
+## 2 (4) Soft Mu~               7             30                 1               24
+## 3 (1) No Musi~               9             29                11               31
+## 4 (1) No Musi~               5             25                16               35
+## 5 (1) No Musi~               4             25                 3               22
+## 6 (1) No Musi~              10             31                27               47
+## # i 8 more variables: rock_music_misses <dbl>, rock_music_moves <dbl>,
+## #   audio_device <chr>, comments <chr>, age_group <chr>, gender <chr>,
+## #   music_preference <chr>, participant <int>
+\end{verbatim}
+
+The dataset is inspected for incomplete survey responses before
+assigning participant identifiers. Responses without a randomized
+treatment order correspond to incomplete submissions and are removed
+from the analytical dataset.
+
+\begin{verbatim}
+## [1] 35
+\end{verbatim}
+
+\begin{verbatim}
+## # A tibble: 35 x 3
+##    participant random_order                           no_music_misses
+##          <int> <chr>                                            <dbl>
+##  1           1 (6) Rock Music → Soft Music → No Music              12
+##  2           2 (4) Soft Music → Rock Music → No Music               7
+##  3           3 (1) No Music → Soft Music → Rock Music               9
+##  4           4 (1) No Music → Soft Music → Rock Music               5
+##  5           5 (1) No Music → Soft Music → Rock Music               4
+##  6           6 (1) No Music → Soft Music → Rock Music              10
+##  7           7 (1) No Music → Soft Music → Rock Music               3
+##  8           8 (4) Soft Music → Rock Music → No Music              15
+##  9           9 (4) Soft Music → Rock Music → No Music               7
+## 10          10 (5) Rock Music → No Music → Soft Music               9
+## 11          11 (1) No Music → Soft Music → Rock Music               5
+## 12          12 (3) Soft Music → No Music → Rock Music               5
+## 13          13 (6) Rock Music → Soft Music → No Music              12
+## 14          14 (5) Rock Music → No Music → Soft Music               6
+## 15          15 (1) No Music → Soft Music → Rock Music              10
+## 16          16 (1) No Music → Soft Music → Rock Music              13
+## 17          17 (1) No Music → Soft Music → Rock Music              16
+## 18          18 (1) No Music → Soft Music → Rock Music               6
+## 19          19 (1) No Music → Soft Music → Rock Music               6
+## 20          20 (3) Soft Music → No Music → Rock Music              10
+## 21          21 (2) No Music → Rock Music → Soft Music               5
+## 22          22 (1) No Music → Soft Music → Rock Music               8
+## 23          23 (1) No Music → Soft Music → Rock Music              14
+## 24          24 (1) No Music → Soft Music → Rock Music               7
+## 25          25 (1) No Music → Soft Music → Rock Music              10
+## 26          26 (2) No Music → Rock Music → Soft Music               4
+## 27          27 (2) No Music → Rock Music → Soft Music               4
+## 28          28 (5) Rock Music → No Music → Soft Music               9
+## 29          29 (2) No Music → Rock Music → Soft Music              14
+## 30          30 (3) Soft Music → No Music → Rock Music              14
+## 31          31 <NA>                                                NA
+## 32          32 <NA>                                                NA
+## 33          33 <NA>                                                NA
+## 34          34 <NA>                                                NA
+## 35          35 <NA>                                                NA
+\end{verbatim}
+
+\begin{verbatim}
+## [1] 30
+\end{verbatim}
+
+The cleaned dataset now contains only complete participant responses and
+is ready for participant identification.
+
+The dataset is converted from wide format to long format so that each
+row represents a single participant-treatment observation. This
+structure is required for the RCBD ANOVA and simplifies grouped analyses
+and visualization.
+
+\begin{verbatim}
+## Rows: 90
+## Columns: 10
+## $ random_order     <chr> "(6) Rock Music → Soft Music → No Music", "(6) Rock M~
+## $ audio_device     <chr> "Speakers", "Speakers", "Speakers", "Headphones", "He~
+## $ comments         <chr> "None", "None", "None", "none", "none", "none", "I mi~
+## $ age_group        <chr> "25 -- 39", "25 -- 39", "25 -- 39", "25 -- 39", "25 -~
+## $ gender           <chr> "Male", "Male", "Male", "Male", "Male", "Male", "Male~
+## $ music_preference <chr> "Music Lover", "Music Lover", "Music Lover", "Music L~
+## $ participant      <int> 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6,~
+## $ treatment        <chr> "no_music", "soft_music", "rock_music", "no_music", "~
+## $ misses           <dbl> 12, 19, 10, 7, 1, 3, 9, 11, 11, 5, 16, 16, 4, 3, 4, 1~
+## $ moves            <dbl> 32, 38, 28, 30, 24, 25, 29, 31, 30, 25, 35, 34, 25, 2~
+\end{verbatim}
+
+Categorical variables are converted to factors to ensure that R
+correctly treats them as categorical predictors during statistical
+modelling.
+
+The free-text comments field is removed from the analytical dataset
+because it is not used in the quantitative analysis.
+
+\begin{verbatim}
+## Rows: 90
+## Columns: 9
+## $ random_order     <chr> "(6) Rock Music → Soft Music → No Music", "(6) Rock M~
+## $ audio_device     <fct> Speakers, Speakers, Speakers, Headphones, Headphones,~
+## $ age_group        <fct> 25 -- 39, 25 -- 39, 25 -- 39, 25 -- 39, 25 -- 39, 25 ~
+## $ gender           <fct> Male, Male, Male, Male, Male, Male, Male, Male, Male,~
+## $ music_preference <fct> Music Lover, Music Lover, Music Lover, Music Lover, M~
+## $ participant      <fct> 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6,~
+## $ treatment        <fct> No Music, Soft Music, Rock Music, No Music, Soft Musi~
+## $ misses           <dbl> 12, 19, 10, 7, 1, 3, 9, 11, 11, 5, 16, 16, 4, 3, 4, 1~
+## $ moves            <dbl> 32, 38, 28, 30, 24, 25, 29, 31, 30, 25, 35, 34, 25, 2~
+\end{verbatim}
+
+A cleaned version of the dataset is exported to the
+\texttt{data/cleaned} directory. Saving the processed dataset improves
+reproducibility by separating the raw data from the analysis-ready data
+used throughout the remainder of the project.
+
+\section{Exploratory Data Analysis}\label{exploratory-data-analysis}
+
+Before fitting the statistical model, it's important to explore the
+cleaned dataset and make sure everything is ready for analysis. This
+includes checking for missing values, summarizing the data, and
+visualizing the distribution of the response variable across the three
+treatment conditions.
+
+The cleaned dataset is first summarized to verify that all variables
+were imported correctly and that no unexpected values remain after the
+data cleaning process.
+
+\begin{verbatim}
+##  random_order              audio_device    age_group     gender  
+##  Length:90          Headphones   :24    10 -- 17: 3   Female:42  
+##  Class :character   Phone speaker:42    18 -- 24:36   Male  :48  
+##  Mode  :character   Speakers     :24    25 -- 39:18              
+##                                         40+     :33              
+##                                                                  
+##                                                                  
+##                                                                  
+##         music_preference  participant      treatment      misses     
+##  Music Lover    :81      1      : 3   No Music  :30   Min.   : 1.00  
+##  Non-Music Lover: 9      2      : 3   Soft Music:30   1st Qu.: 6.00  
+##                          3      : 3   Rock Music:30   Median :10.00  
+##                          4      : 3                   Mean   :10.49  
+##                          5      : 3                   3rd Qu.:13.00  
+##                          6      : 3                   Max.   :34.00  
+##                          (Other):72                                  
+##      moves      
+##  Min.   :19.00  
+##  1st Qu.:25.00  
+##  Median :29.00  
+##  Mean   :29.63  
+##  3rd Qu.:32.75  
+##  Max.   :53.00  
+## 
+\end{verbatim}
+
+The missing values are checked before moving forward with the
+statistical analysis to ensure that the dataset is complete.
+
+\begin{verbatim}
+##     random_order     audio_device        age_group           gender 
+##                0                0                0                0 
+## music_preference      participant        treatment           misses 
+##                0                0                0                0 
+##            moves 
+##                0
+\end{verbatim}
+
+Next, summary statistics are calculated for each treatment group. These
+provide an initial look at how memory performance differs across the
+three audio conditions before performing the formal statistical tests.
+
+\begin{table}[!h]
+\centering
+\caption{\label{tab:table-memory-misses}Summary Statistics for Memory Misses}
+\centering
+\begin{tabular}[t]{lrrrrrr}
+\toprule
+treatment & n & Mean & SD & Median & Minimum & Maximum\\
+\midrule
+No Music & 30 & 8.63 & 3.76 & 8.5 & 3 & 16\\
+Soft Music & 30 & 10.37 & 7.78 & 9.5 & 1 & 34\\
+Rock Music & 30 & 12.47 & 7.30 & 11.0 & 3 & 34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{\label{tab:table-memory-moves}Summary Statistics for Memory Moves}
+\centering
+\begin{tabular}[t]{lrr}
+\toprule
+treatment & Mean & SD\\
+\midrule
+No Music & 27.90 & 3.74\\
+Soft Music & 29.73 & 7.62\\
+Rock Music & 31.27 & 7.76\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The treatment summaries below provide an overview of the primary and
+secondary response variables before fitting the RCBD ANOVA model. Since
+the number of misses was the primary outcome of interest, those summary
+statistics are presented separately from the number of moves.
+
+The boxplot below provides a visual comparison of memory misses across
+the three treatment conditions. Individual participant observations are
+also included to better illustrate the spread of the data within each
+group.
+
+\pandocbounded{\includegraphics[keepaspectratio]{memory_performance_audio_analysis_files/figure-latex/boxplot-misses-1.pdf}}
+
+\section{Randomized Complete Block Design (RCBD)
+ANOVA}\label{randomized-complete-block-design-rcbd-anova}
+
+The primary objective of this analysis is to determine whether the
+average number of memory misses differs across the three background
+audio conditions. Since every participant completed all three
+treatments, a Randomized Complete Block Design (RCBD) ANOVA is used to
+account for differences in baseline memory performance between
+participants. \[
+H_0:\;
+\mu_{\text{No Music}}
+=
+\mu_{\text{Soft Music}}
+=
+\mu_{\text{Rock Music}}
+\]
+
+\[
+H_A:\;
+\text{At least one treatment mean differs.}
+\]
+
+\subsection{Fit the Model}\label{fit-the-model}
+
+The RCBD ANOVA model used in this analysis is:
+
+\[    Y_{ij} = \mu +\tau _{i} + \beta_{j} + \epsilon_{ij}  \] where:
+
+\begin{itemize}
+\tightlist
+\item
+  \(Y_{ij}\) = Number of memory misses for participant \(j\) under
+  treatment \(i\)
+\item
+  \(\mu\) = Overall mean
+\item
+  \(\tau_i\) = Treatment effect
+\item
+  \(\beta_j\) = Participant (block) effect
+\item
+  \(\epsilon_{ij}\) = Random error
+\end{itemize}
+
+The RCBD ANOVA model is fitted using the number of memory misses as the
+response variable, the audio condition as the treatment effect, and
+participant as the blocking factor.
+
+\begin{table}[!h]
+\centering
+\caption{\label{tab:fit-model-draft}RCBD ANOVA Results}
+\centering
+\begin{tabular}[t]{lrrrrr}
+\toprule
+term & df & sumsq & meansq & statistic & p.value\\
+\midrule
+treatment & 2 & 221.0889 & 110.54444 & 4.535709 & 0.0147851\\
+participant & 29 & 2295.8222 & 79.16628 & 3.248243 & 0.0000668\\
+Residuals & 58 & 1413.5778 & 24.37203 & NA & NA\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The RCBD ANOVA results indicate a statistically significant effect of
+background audio on memory performance (\(F(2,58)=4.536,\;p=0.0148\)).
+Since the p-value is less than the 0.05 significance level, the null
+hypothesis is rejected. These results provide statistical evidence that
+at least one audio condition produced a different average number of
+memory misses.
+
+The participant (block) effect was also highly significant
+(\(p < 0.001\)), indicating substantial differences in baseline memory
+performance between individuals. This supports the decision to use a
+Randomized Complete Block Design, since blocking successfully accounts
+for participant-to-participant variability and improves the precision of
+the treatment comparisons.
+
+\section{Post-hoc Analysis}\label{post-hoc-analysis}
+
+Because the RCBD ANOVA detected a significant treatment effect, post-hoc
+comparisons are performed to determine which audio conditions differ
+from one another. Estimated marginal means are calculated first,
+followed by Bonferroni-adjusted pairwise comparisons to control the
+family-wise error rate.
+
+\subsection{Estimated Marginal Means}\label{estimated-marginal-means}
+
+\begin{table}[!h]
+\centering
+\caption{\label{tab:estimated-marginal-means-draft}Estimated Marginal Means}
+\centering
+\begin{tabular}[t]{lrrrrr}
+\toprule
+treatment & estimate & std.error & df & statistic & p.value\\
+\midrule
+No Music & 8.633333 & 0.9013329 & 58 & 9.578407 & 0\\
+Soft Music & 10.366667 & 0.9013329 & 58 & 11.501485 & 0\\
+Rock Music & 12.466667 & 0.9013329 & 58 & 13.831367 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{verbatim}
+##  contrast                estimate   SE df t.ratio p.value
+##  No Music - Soft Music      -1.73 1.27 58  -1.360  0.5374
+##  No Music - Rock Music      -3.83 1.27 58  -3.007  0.0117
+##  Soft Music - Rock Music    -2.10 1.27 58  -1.647  0.3146
+## 
+## Results are averaged over the levels of: participant 
+## P value adjustment: bonferroni method for 3 tests
+\end{verbatim}
+
+\subsection{Confidence Intervals}\label{confidence-intervals}
+
+Confidence intervals are calculated for each pairwise comparison to
+estimate the magnitude and uncertainty of the treatment differences.
+
+\begin{verbatim}
+##  contrast                estimate   SE df lower.CL upper.CL
+##  No Music - Soft Music      -1.73 1.27 58    -4.88    1.409
+##  No Music - Rock Music      -3.83 1.27 58    -6.98   -0.691
+##  Soft Music - Rock Music    -2.10 1.27 58    -5.24    1.043
+## 
+## Results are averaged over the levels of: participant 
+## Confidence level used: 0.95 
+## Conf-level adjustment: bonferroni method for 3 estimates
+\end{verbatim}
+
+The Bonferroni-adjusted pairwise comparisons showed that participants
+made significantly more memory misses during the Rock Music condition
+than during the No Music condition (\(p = 0.0117\)). No statistically
+significant differences were observed between the No Music and Soft
+Music conditions (\(p = 0.5374\)) or between the Soft Music and Rock
+Music conditions (\(p = 0.3146\)).
+
+These findings are consistent with the exploratory analysis. The boxplot
+suggested that the Rock Music condition produced the highest number of
+memory misses, and the estimated marginal means showed that Rock Music
+had the highest adjusted mean (12.47 misses). The Bonferroni-adjusted
+comparisons confirmed that this difference was statistically significant
+only when compared with the No Music condition.
+
+\section{Model Diagnostics}\label{model-diagnostics}
+
+Before interpreting the results of the RCBD ANOVA, it is important to
+verify that the model assumptions are reasonably satisfied. Diagnostic
+plots and a Shapiro-Wilk normality test are used to assess the validity
+of the model.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={RCBD Diagnostic Plots}]{memory_performance_audio_analysis_files/figure-latex/model-diagnostics-1.pdf}}
+\caption{RCBD Diagnostic Plots}
+\end{figure}
+
+The diagnostic plots do not indicate any major violations of the RCBD
+ANOVA assumptions. The residuals appear to be randomly distributed with
+no obvious patterns, the Normal Q-Q plot suggests that the residuals are
+approximately normally distributed, and no influential outliers or
+substantial departures from constant variance were observed.
+
+\section{Shapiro-Wilk Normality Test}\label{shapiro-wilk-normality-test}
+
+As a formal assessment of the normality assumption, a Shapiro-Wilk test
+is performed on the model residuals.
+
+\begin{table}[t]
+\caption*{
+{\fontsize{20}{25}\selectfont  \textbf{Table 4}\fontsize{12}{15}\selectfont } \\ 
+{\fontsize{14}{17}\selectfont  Shapiro-Wilk Normality Test\fontsize{12}{15}\selectfont }
+} 
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrl}
+\toprule
+statistic & p.value & method \\ 
+\midrule\addlinespace[2.5pt]
+0.9746 & 0.0744 & Shapiro-Wilk normality test \\ 
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The Shapiro-Wilk test did not detect a statistically significant
+departure from normality (\(p > 0.05\)). Therefore, the residuals were
+considered approximately normally distributed, supporting the
+assumptions of the RCBD ANOVA.
+
+Combined with the diagnostic plots, these results suggest that the
+assumptions of the RCBD ANOVA are reasonably satisfied, supporting the
+validity of the statistical conclusions presented in this analysis.
+
+\section{Key Findings}\label{key-findings}
+
+\begin{itemize}
+\tightlist
+\item
+  Background audio significantly influenced memory performance.
+\item
+  Rock Music produced significantly more memory errors than silence.
+\item
+  No significant difference was observed between silence and soft music.
+\item
+  Participant variability was substantial, supporting the use of an
+  RCBD.
+\end{itemize}
+
+\section{Discussion}\label{discussion}
+
+The results of this study suggest that background audio can influence
+short-term memory performance, but the effect depends on the type of
+audio being played. Participants generally made more memory misses while
+listening to Rock Music than they did when completing the task in
+silence. On the other hand, Soft Music did not appear to affect
+performance in a meaningful way. This suggests that louder and more
+stimulating background audio may interfere with memory-based tasks,
+while softer background music may have little to no measurable effect
+under the conditions of this experiment.
+
+One possible explanation is that loud rock music made it harder for
+participants to stay focused while trying to remember the card
+locations. Since the memory game depends on concentration, the louder
+and more stimulating music may have acted as a distraction, leading to
+more memory misses. In comparison, the Soft Music condition may not have
+been distracting enough to noticeably affect performance compared with
+completing the task in silence.
+
+There are also a few limitations that should be considered when
+interpreting these results. The study included only 30 participants, so
+the findings may not fully represent a larger population. In addition,
+participants completed the experiment using their own devices and in
+different environments. Although everyone used the same game and the
+same audio recordings, factors such as background noise, headphone
+quality, internet connection, or other distractions could not be
+completely controlled.
+
+Even with these limitations, I think this project demonstrates the value
+of combining a well-designed experiment with statistical analysis to
+answer a practical research question. More importantly, it demonstrates
+the complete analytical workflow, from designing the experiment and
+collecting the data to cleaning the dataset, performing the statistical
+analysis, checking the model assumptions, and interpreting the results.
+Although this study focused on memory performance, the same workflow can
+be applied to many real-world problems where different treatments or
+conditions need to be compared.
+
+\section{Conclusion}\label{conclusion}
+
+This project investigated whether background audio influences short-term
+memory performance using a Randomized Complete Block Design (RCBD).
+After accounting for differences in memory ability between participants,
+the analysis found that background audio had a statistically significant
+effect on memory performance. In particular, participants made more
+memory misses while listening to Rock Music compared with completing the
+task in silence.
+
+Beyond the statistical findings, this project demonstrates the complete
+analytical workflow involved in a real experimental study. From
+designing the experiment and collecting primary data to cleaning the
+dataset, performing statistical analysis, validating model assumptions,
+and interpreting the results, the project highlights practical skills
+that are widely used in data analytics and experimental research.
+
+\section{Session Information}\label{session-information}
+
+\begin{verbatim}
+## R version 4.5.2 (2025-10-31)
+## Platform: aarch64-apple-darwin20
+## Running under: macOS Tahoe 26.5.1
+## 
+## Matrix products: default
+## BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+## LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+## 
+## locale:
+## [1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+## 
+## time zone: America/Toronto
+## tzcode source: internal
+## 
+## attached base packages:
+## [1] stats     graphics  grDevices utils     datasets  methods   base     
+## 
+## other attached packages:
+##  [1] performance_0.17.1 gt_1.3.0           kableExtra_1.4.1   knitr_1.51        
+##  [5] broom_1.0.12       emmeans_2.0.3      here_1.0.2         janitor_2.2.1     
+##  [9] readxl_1.4.5       lubridate_1.9.5    forcats_1.0.1      stringr_1.6.0     
+## [13] dplyr_1.2.1        purrr_1.2.2        readr_2.1.6        tidyr_1.3.2       
+## [17] tibble_3.3.1       ggplot2_4.0.1      tidyverse_2.0.0   
+## 
+## loaded via a namespace (and not attached):
+##  [1] gtable_0.3.6       xfun_0.55          insight_1.5.2      tzdb_0.5.0        
+##  [5] vctrs_0.7.3        tools_4.5.2        generics_0.1.4     pkgconfig_2.0.3   
+##  [9] RColorBrewer_1.1-3 S7_0.2.1           lifecycle_1.0.5    compiler_4.5.2    
+## [13] farver_2.1.2       textshaping_1.0.5  tinytex_0.58       snakecase_0.11.1  
+## [17] litedown_0.10      htmltools_0.5.9    yaml_2.3.12        pillar_1.11.1     
+## [21] commonmark_2.0.0   tidyselect_1.2.1   digest_0.6.39      mvtnorm_1.3-3     
+## [25] stringi_1.8.7      labeling_0.4.3     rprojroot_2.1.1    fastmap_1.2.0     
+## [29] grid_4.5.2         cli_3.6.5          magrittr_2.0.4     utf8_1.2.6        
+## [33] withr_3.0.2        scales_1.4.0       backports_1.5.0    estimability_2.0.0
+## [37] timechange_0.4.0   rmarkdown_2.30     cellranger_1.1.0   ragg_1.5.2        
+## [41] hms_1.1.4          evaluate_1.0.5     viridisLite_0.4.2  markdown_2.0      
+## [45] rlang_1.2.0        glue_1.8.0         xml2_1.5.2         svglite_2.2.2     
+## [49] rstudioapi_0.18.0  R6_2.6.1           systemfonts_1.3.2  fs_1.6.6
+\end{verbatim}
+
+\end{document}

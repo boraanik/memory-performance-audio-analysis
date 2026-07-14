@@ -1,91 +1,91 @@
-"","random_order","audio_device","age_group","gender","music_preference","participant","treatment","misses","moves","treatments","particiant"
-"1","(6) Rock Music → Soft Music → No Music","Speakers","25 -- 39","Male","Music Lover","1","No Music",12,32,"No Music","1"
-"2","(6) Rock Music → Soft Music → No Music","Speakers","25 -- 39","Male","Music Lover","1","Soft Music",19,38,"Soft Music","1"
-"3","(6) Rock Music → Soft Music → No Music","Speakers","25 -- 39","Male","Music Lover","1","Rock Music",10,28,"Rock Music","1"
-"4","(4) Soft Music → Rock Music → No Music","Headphones","25 -- 39","Male","Music Lover","2","No Music",7,30,"No Music","2"
-"5","(4) Soft Music → Rock Music → No Music","Headphones","25 -- 39","Male","Music Lover","2","Soft Music",1,24,"Soft Music","2"
-"6","(4) Soft Music → Rock Music → No Music","Headphones","25 -- 39","Male","Music Lover","2","Rock Music",3,25,"Rock Music","2"
-"7","(1) No Music → Soft Music → Rock Music","Phone speaker","25 -- 39","Male","Music Lover","3","No Music",9,29,"No Music","3"
-"8","(1) No Music → Soft Music → Rock Music","Phone speaker","25 -- 39","Male","Music Lover","3","Soft Music",11,31,"Soft Music","3"
-"9","(1) No Music → Soft Music → Rock Music","Phone speaker","25 -- 39","Male","Music Lover","3","Rock Music",11,30,"Rock Music","3"
-"10","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","4","No Music",5,25,"No Music","4"
-"11","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","4","Soft Music",16,35,"Soft Music","4"
-"12","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","4","Rock Music",16,34,"Rock Music","4"
-"13","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Female","Music Lover","5","No Music",4,25,"No Music","5"
-"14","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Female","Music Lover","5","Soft Music",3,22,"Soft Music","5"
-"15","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Female","Music Lover","5","Rock Music",4,24,"Rock Music","5"
-"16","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","6","No Music",10,31,"No Music","6"
-"17","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","6","Soft Music",27,47,"Soft Music","6"
-"18","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","6","Rock Music",14,33,"Rock Music","6"
-"19","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","7","No Music",3,21,"No Music","7"
-"20","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","7","Soft Music",7,25,"Soft Music","7"
-"21","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","7","Rock Music",5,24,"Rock Music","7"
-"22","(4) Soft Music → Rock Music → No Music","Phone speaker","18 -- 24","Female","Music Lover","8","No Music",15,35,"No Music","8"
-"23","(4) Soft Music → Rock Music → No Music","Phone speaker","18 -- 24","Female","Music Lover","8","Soft Music",9,28,"Soft Music","8"
-"24","(4) Soft Music → Rock Music → No Music","Phone speaker","18 -- 24","Female","Music Lover","8","Rock Music",13,30,"Rock Music","8"
-"25","(4) Soft Music → Rock Music → No Music","Headphones","18 -- 24","Female","Music Lover","9","No Music",7,26,"No Music","9"
-"26","(4) Soft Music → Rock Music → No Music","Headphones","18 -- 24","Female","Music Lover","9","Soft Music",3,25,"Soft Music","9"
-"27","(4) Soft Music → Rock Music → No Music","Headphones","18 -- 24","Female","Music Lover","9","Rock Music",13,31,"Rock Music","9"
-"28","(5) Rock Music → No Music → Soft Music","Phone speaker","25 -- 39","Female","Music Lover","10","No Music",9,28,"No Music","10"
-"29","(5) Rock Music → No Music → Soft Music","Phone speaker","25 -- 39","Female","Music Lover","10","Soft Music",11,31,"Soft Music","10"
-"30","(5) Rock Music → No Music → Soft Music","Phone speaker","25 -- 39","Female","Music Lover","10","Rock Music",15,34,"Rock Music","10"
-"31","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Non-Music Lover","11","No Music",5,24,"No Music","11"
-"32","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Non-Music Lover","11","Soft Music",4,24,"Soft Music","11"
-"33","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Non-Music Lover","11","Rock Music",6,25,"Rock Music","11"
-"34","(3) Soft Music → No Music → Rock Music","Phone speaker","40+","Male","Music Lover","12","No Music",5,24,"No Music","12"
-"35","(3) Soft Music → No Music → Rock Music","Phone speaker","40+","Male","Music Lover","12","Soft Music",6,25,"Soft Music","12"
-"36","(3) Soft Music → No Music → Rock Music","Phone speaker","40+","Male","Music Lover","12","Rock Music",9,26,"Rock Music","12"
-"37","(6) Rock Music → Soft Music → No Music","Phone speaker","40+","Female","Non-Music Lover","13","No Music",12,26,"No Music","13"
-"38","(6) Rock Music → Soft Music → No Music","Phone speaker","40+","Female","Non-Music Lover","13","Soft Music",5,24,"Soft Music","13"
-"39","(6) Rock Music → Soft Music → No Music","Phone speaker","40+","Female","Non-Music Lover","13","Rock Music",4,22,"Rock Music","13"
-"40","(5) Rock Music → No Music → Soft Music","Headphones","18 -- 24","Male","Music Lover","14","No Music",6,25,"No Music","14"
-"41","(5) Rock Music → No Music → Soft Music","Headphones","18 -- 24","Male","Music Lover","14","Soft Music",7,24,"Soft Music","14"
-"42","(5) Rock Music → No Music → Soft Music","Headphones","18 -- 24","Male","Music Lover","14","Rock Music",7,22,"Rock Music","14"
-"43","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","15","No Music",10,29,"No Music","15"
-"44","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","15","Soft Music",11,31,"Soft Music","15"
-"45","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","15","Rock Music",11,31,"Rock Music","15"
-"46","(1) No Music → Soft Music → Rock Music","Headphones","25 -- 39","Female","Music Lover","16","No Music",13,33,"No Music","16"
-"47","(1) No Music → Soft Music → Rock Music","Headphones","25 -- 39","Female","Music Lover","16","Soft Music",18,36,"Soft Music","16"
-"48","(1) No Music → Soft Music → Rock Music","Headphones","25 -- 39","Female","Music Lover","16","Rock Music",19,38,"Rock Music","16"
-"49","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Music Lover","17","No Music",16,35,"No Music","17"
-"50","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Music Lover","17","Soft Music",34,53,"Soft Music","17"
-"51","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Music Lover","17","Rock Music",34,53,"Rock Music","17"
-"52","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Male","Music Lover","18","No Music",6,24,"No Music","18"
-"53","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Male","Music Lover","18","Soft Music",21,38,"Soft Music","18"
-"54","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Male","Music Lover","18","Rock Music",11,28,"Rock Music","18"
-"55","(1) No Music → Soft Music → Rock Music","Speakers","18 -- 24","Male","Music Lover","19","No Music",6,25,"No Music","19"
-"56","(1) No Music → Soft Music → Rock Music","Speakers","18 -- 24","Male","Music Lover","19","Soft Music",13,35,"Soft Music","19"
-"57","(1) No Music → Soft Music → Rock Music","Speakers","18 -- 24","Male","Music Lover","19","Rock Music",25,46,"Rock Music","19"
-"58","(3) Soft Music → No Music → Rock Music","Speakers","40+","Male","Music Lover","20","No Music",10,30,"No Music","20"
-"59","(3) Soft Music → No Music → Rock Music","Speakers","40+","Male","Music Lover","20","Soft Music",10,26,"Soft Music","20"
-"60","(3) Soft Music → No Music → Rock Music","Speakers","40+","Male","Music Lover","20","Rock Music",19,40,"Rock Music","20"
-"61","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","21","No Music",5,29,"No Music","21"
-"62","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","21","Soft Music",12,34,"Soft Music","21"
-"63","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","21","Rock Music",30,50,"Rock Music","21"
-"64","(1) No Music → Soft Music → Rock Music","Speakers","10 -- 17","Male","Music Lover","22","No Music",8,25,"No Music","22"
-"65","(1) No Music → Soft Music → Rock Music","Speakers","10 -- 17","Male","Music Lover","22","Soft Music",7,29,"Soft Music","22"
-"66","(1) No Music → Soft Music → Rock Music","Speakers","10 -- 17","Male","Music Lover","22","Rock Music",10,32,"Rock Music","22"
-"67","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Music Lover","23","No Music",14,31,"No Music","23"
-"68","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Music Lover","23","Soft Music",10,27,"Soft Music","23"
-"69","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Music Lover","23","Rock Music",16,35,"Rock Music","23"
-"70","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Non-Music Lover","24","No Music",7,24,"No Music","24"
-"71","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Non-Music Lover","24","Soft Music",11,30,"Soft Music","24"
-"72","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Non-Music Lover","24","Rock Music",11,29,"Rock Music","24"
-"73","(1) No Music → Soft Music → Rock Music","Speakers","40+","Female","Music Lover","25","No Music",10,30,"No Music","25"
-"74","(1) No Music → Soft Music → Rock Music","Speakers","40+","Female","Music Lover","25","Soft Music",18,36,"Soft Music","25"
-"75","(1) No Music → Soft Music → Rock Music","Speakers","40+","Female","Music Lover","25","Rock Music",15,34,"Rock Music","25"
-"76","(2) No Music → Rock Music → Soft Music","Speakers","25 -- 39","Male","Music Lover","26","No Music",4,23,"No Music","26"
-"77","(2) No Music → Rock Music → Soft Music","Speakers","25 -- 39","Male","Music Lover","26","Soft Music",5,23,"Soft Music","26"
-"78","(2) No Music → Rock Music → Soft Music","Speakers","25 -- 39","Male","Music Lover","26","Rock Music",12,30,"Rock Music","26"
-"79","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","27","No Music",4,25,"No Music","27"
-"80","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","27","Soft Music",3,22,"Soft Music","27"
-"81","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","27","Rock Music",6,23,"Rock Music","27"
-"82","(5) Rock Music → No Music → Soft Music","Phone speaker","40+","Male","Music Lover","28","No Music",9,30,"No Music","28"
-"83","(5) Rock Music → No Music → Soft Music","Phone speaker","40+","Male","Music Lover","28","Soft Music",3,25,"Soft Music","28"
-"84","(5) Rock Music → No Music → Soft Music","Phone speaker","40+","Male","Music Lover","28","Rock Music",9,26,"Rock Music","28"
-"85","(2) No Music → Rock Music → Soft Music","Phone speaker","40+","Female","Music Lover","29","No Music",14,33,"No Music","29"
-"86","(2) No Music → Rock Music → Soft Music","Phone speaker","40+","Female","Music Lover","29","Soft Music",5,25,"Soft Music","29"
-"87","(2) No Music → Rock Music → Soft Music","Phone speaker","40+","Female","Music Lover","29","Rock Music",9,29,"Rock Music","29"
-"88","(3) Soft Music → No Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","30","No Music",14,30,"No Music","30"
-"89","(3) Soft Music → No Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","30","Soft Music",1,19,"Soft Music","30"
-"90","(3) Soft Music → No Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","30","Rock Music",7,26,"Rock Music","30"
+"","random_order","audio_device","age_group","gender","music_preference","participant","treatment","misses","moves"
+"1","(6) Rock Music → Soft Music → No Music","Speakers","25 -- 39","Male","Music Lover","1","No Music",12,32
+"2","(6) Rock Music → Soft Music → No Music","Speakers","25 -- 39","Male","Music Lover","1","Soft Music",19,38
+"3","(6) Rock Music → Soft Music → No Music","Speakers","25 -- 39","Male","Music Lover","1","Rock Music",10,28
+"4","(4) Soft Music → Rock Music → No Music","Headphones","25 -- 39","Male","Music Lover","2","No Music",7,30
+"5","(4) Soft Music → Rock Music → No Music","Headphones","25 -- 39","Male","Music Lover","2","Soft Music",1,24
+"6","(4) Soft Music → Rock Music → No Music","Headphones","25 -- 39","Male","Music Lover","2","Rock Music",3,25
+"7","(1) No Music → Soft Music → Rock Music","Phone speaker","25 -- 39","Male","Music Lover","3","No Music",9,29
+"8","(1) No Music → Soft Music → Rock Music","Phone speaker","25 -- 39","Male","Music Lover","3","Soft Music",11,31
+"9","(1) No Music → Soft Music → Rock Music","Phone speaker","25 -- 39","Male","Music Lover","3","Rock Music",11,30
+"10","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","4","No Music",5,25
+"11","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","4","Soft Music",16,35
+"12","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","4","Rock Music",16,34
+"13","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Female","Music Lover","5","No Music",4,25
+"14","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Female","Music Lover","5","Soft Music",3,22
+"15","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Female","Music Lover","5","Rock Music",4,24
+"16","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","6","No Music",10,31
+"17","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","6","Soft Music",27,47
+"18","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","6","Rock Music",14,33
+"19","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","7","No Music",3,21
+"20","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","7","Soft Music",7,25
+"21","(1) No Music → Soft Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","7","Rock Music",5,24
+"22","(4) Soft Music → Rock Music → No Music","Phone speaker","18 -- 24","Female","Music Lover","8","No Music",15,35
+"23","(4) Soft Music → Rock Music → No Music","Phone speaker","18 -- 24","Female","Music Lover","8","Soft Music",9,28
+"24","(4) Soft Music → Rock Music → No Music","Phone speaker","18 -- 24","Female","Music Lover","8","Rock Music",13,30
+"25","(4) Soft Music → Rock Music → No Music","Headphones","18 -- 24","Female","Music Lover","9","No Music",7,26
+"26","(4) Soft Music → Rock Music → No Music","Headphones","18 -- 24","Female","Music Lover","9","Soft Music",3,25
+"27","(4) Soft Music → Rock Music → No Music","Headphones","18 -- 24","Female","Music Lover","9","Rock Music",13,31
+"28","(5) Rock Music → No Music → Soft Music","Phone speaker","25 -- 39","Female","Music Lover","10","No Music",9,28
+"29","(5) Rock Music → No Music → Soft Music","Phone speaker","25 -- 39","Female","Music Lover","10","Soft Music",11,31
+"30","(5) Rock Music → No Music → Soft Music","Phone speaker","25 -- 39","Female","Music Lover","10","Rock Music",15,34
+"31","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Non-Music Lover","11","No Music",5,24
+"32","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Non-Music Lover","11","Soft Music",4,24
+"33","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Non-Music Lover","11","Rock Music",6,25
+"34","(3) Soft Music → No Music → Rock Music","Phone speaker","40+","Male","Music Lover","12","No Music",5,24
+"35","(3) Soft Music → No Music → Rock Music","Phone speaker","40+","Male","Music Lover","12","Soft Music",6,25
+"36","(3) Soft Music → No Music → Rock Music","Phone speaker","40+","Male","Music Lover","12","Rock Music",9,26
+"37","(6) Rock Music → Soft Music → No Music","Phone speaker","40+","Female","Non-Music Lover","13","No Music",12,26
+"38","(6) Rock Music → Soft Music → No Music","Phone speaker","40+","Female","Non-Music Lover","13","Soft Music",5,24
+"39","(6) Rock Music → Soft Music → No Music","Phone speaker","40+","Female","Non-Music Lover","13","Rock Music",4,22
+"40","(5) Rock Music → No Music → Soft Music","Headphones","18 -- 24","Male","Music Lover","14","No Music",6,25
+"41","(5) Rock Music → No Music → Soft Music","Headphones","18 -- 24","Male","Music Lover","14","Soft Music",7,24
+"42","(5) Rock Music → No Music → Soft Music","Headphones","18 -- 24","Male","Music Lover","14","Rock Music",7,22
+"43","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","15","No Music",10,29
+"44","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","15","Soft Music",11,31
+"45","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Female","Music Lover","15","Rock Music",11,31
+"46","(1) No Music → Soft Music → Rock Music","Headphones","25 -- 39","Female","Music Lover","16","No Music",13,33
+"47","(1) No Music → Soft Music → Rock Music","Headphones","25 -- 39","Female","Music Lover","16","Soft Music",18,36
+"48","(1) No Music → Soft Music → Rock Music","Headphones","25 -- 39","Female","Music Lover","16","Rock Music",19,38
+"49","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Music Lover","17","No Music",16,35
+"50","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Music Lover","17","Soft Music",34,53
+"51","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Female","Music Lover","17","Rock Music",34,53
+"52","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Male","Music Lover","18","No Music",6,24
+"53","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Male","Music Lover","18","Soft Music",21,38
+"54","(1) No Music → Soft Music → Rock Music","Phone speaker","40+","Male","Music Lover","18","Rock Music",11,28
+"55","(1) No Music → Soft Music → Rock Music","Speakers","18 -- 24","Male","Music Lover","19","No Music",6,25
+"56","(1) No Music → Soft Music → Rock Music","Speakers","18 -- 24","Male","Music Lover","19","Soft Music",13,35
+"57","(1) No Music → Soft Music → Rock Music","Speakers","18 -- 24","Male","Music Lover","19","Rock Music",25,46
+"58","(3) Soft Music → No Music → Rock Music","Speakers","40+","Male","Music Lover","20","No Music",10,30
+"59","(3) Soft Music → No Music → Rock Music","Speakers","40+","Male","Music Lover","20","Soft Music",10,26
+"60","(3) Soft Music → No Music → Rock Music","Speakers","40+","Male","Music Lover","20","Rock Music",19,40
+"61","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","21","No Music",5,29
+"62","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","21","Soft Music",12,34
+"63","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","21","Rock Music",30,50
+"64","(1) No Music → Soft Music → Rock Music","Speakers","10 -- 17","Male","Music Lover","22","No Music",8,25
+"65","(1) No Music → Soft Music → Rock Music","Speakers","10 -- 17","Male","Music Lover","22","Soft Music",7,29
+"66","(1) No Music → Soft Music → Rock Music","Speakers","10 -- 17","Male","Music Lover","22","Rock Music",10,32
+"67","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Music Lover","23","No Music",14,31
+"68","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Music Lover","23","Soft Music",10,27
+"69","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Music Lover","23","Rock Music",16,35
+"70","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Non-Music Lover","24","No Music",7,24
+"71","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Non-Music Lover","24","Soft Music",11,30
+"72","(1) No Music → Soft Music → Rock Music","Phone speaker","18 -- 24","Male","Non-Music Lover","24","Rock Music",11,29
+"73","(1) No Music → Soft Music → Rock Music","Speakers","40+","Female","Music Lover","25","No Music",10,30
+"74","(1) No Music → Soft Music → Rock Music","Speakers","40+","Female","Music Lover","25","Soft Music",18,36
+"75","(1) No Music → Soft Music → Rock Music","Speakers","40+","Female","Music Lover","25","Rock Music",15,34
+"76","(2) No Music → Rock Music → Soft Music","Speakers","25 -- 39","Male","Music Lover","26","No Music",4,23
+"77","(2) No Music → Rock Music → Soft Music","Speakers","25 -- 39","Male","Music Lover","26","Soft Music",5,23
+"78","(2) No Music → Rock Music → Soft Music","Speakers","25 -- 39","Male","Music Lover","26","Rock Music",12,30
+"79","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","27","No Music",4,25
+"80","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","27","Soft Music",3,22
+"81","(2) No Music → Rock Music → Soft Music","Speakers","40+","Female","Music Lover","27","Rock Music",6,23
+"82","(5) Rock Music → No Music → Soft Music","Phone speaker","40+","Male","Music Lover","28","No Music",9,30
+"83","(5) Rock Music → No Music → Soft Music","Phone speaker","40+","Male","Music Lover","28","Soft Music",3,25
+"84","(5) Rock Music → No Music → Soft Music","Phone speaker","40+","Male","Music Lover","28","Rock Music",9,26
+"85","(2) No Music → Rock Music → Soft Music","Phone speaker","40+","Female","Music Lover","29","No Music",14,33
+"86","(2) No Music → Rock Music → Soft Music","Phone speaker","40+","Female","Music Lover","29","Soft Music",5,25
+"87","(2) No Music → Rock Music → Soft Music","Phone speaker","40+","Female","Music Lover","29","Rock Music",9,29
+"88","(3) Soft Music → No Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","30","No Music",14,30
+"89","(3) Soft Music → No Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","30","Soft Music",1,19
+"90","(3) Soft Music → No Music → Rock Music","Headphones","18 -- 24","Male","Music Lover","30","Rock Music",7,26
