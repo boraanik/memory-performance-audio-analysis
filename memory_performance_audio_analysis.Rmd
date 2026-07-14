@@ -1,10 +1,10 @@
 ---
-title: "Memory Performance Under Varying Audio Conditions"
-author: "Bora Anik"
-date: "2026-04-15"
+title: ""
+author: ""
+date: ""
 output:
   pdf_document:
-    toc: true
+    toc: false
     number_sections: true
     keep_tex: true 
 
@@ -14,6 +14,53 @@ output:
     number_sections: true
     theme: cosmo
 ---
+
+\thispagestyle{empty}
+
+\vspace*{2cm}
+
+\begin{center}
+
+{\Huge\bfseries Memory Performance Under\\[0.4cm]
+Varying Audio Conditions}
+
+\vspace{1cm}
+
+{\Large Experimental Design and Statistical Analysis Report}
+
+\vspace{2cm}
+
+\rule{0.8\textwidth}{0.5pt}
+
+\vspace{1.5cm}
+
+{\Large Bora Anik}
+
+\vspace{0.3cm}
+
+Bachelor of Arts in Mathematics
+
+York University
+
+\vspace{2cm}
+
+\textbf{Prepared using}
+
+\vspace{0.3cm}
+
+R • R Markdown • tidyverse • ggplot2 • emmeans
+
+\vfill
+
+April 2026
+
+\end{center}
+
+\newpage
+
+\tableofcontents
+
+\newpage
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(
@@ -54,8 +101,8 @@ To ensure consistency across participants, every participant completed the exper
 Participants completed a standardized online memory-matching game consisting of 12 cards. The objective was to match all card pairs while minimizing the number of incorrect selections (misses). The same game was used for every participant throughout the experiment.
 
 **Memory Game:**
-> <https://www.helpfulgames.com/subjects/brain-training/memory.html>
-> All conditions for the game attempts are completed using the **24-card Puzzle**.
+<https://www.helpfulgames.com/subjects/brain-training/memory.html>
+All conditions for the game attempts are completed using the **24-card Puzzle**.
 
 ### Audio Conditions
 
@@ -68,11 +115,11 @@ Three listening conditions were evaluated:
 All participants listened to the same audio recordings for the Soft Music and Rock Music conditions.
 
 
-**Soft Music**
+**Soft Music**:
 <https://www.youtube.com/watch?v=KUwv5dpdj4Q>
 
 
-**Rock Music**
+**Rock Music**:
 <https://www.youtube.com/watch?v=RDMuGhXYIG4>
 
 ### Randomization Procedure
@@ -381,7 +428,7 @@ ggplot(memory_long,
               alpha = 0.6,
               size = 2) +
   labs(
-    title = "Memory Misses by Audo Condition",
+    title = "Memory Misses by Audio Condition",
     x = "Audio Condition",
     y = "Number of Misses"
   ) + 
@@ -469,17 +516,65 @@ emm_table |>
 
 ```{r bonferroni-pairwise-comparison}
 bonferroni_results <- pairs(
-  emm, 
+  emm,
   adjust = "bonferroni"
-)
-bonferroni_results
+) 
+bonferroni_table <- tidy(bonferroni_results)
+
+bonferroni_table <- bonferroni_table|>
+  select(
+    contrast,
+    estimate,
+    std.error,
+    df,
+    statistic,
+    adj.p.value
+  ) |>
+  rename(
+    Contrast = contrast,
+    Estimate = estimate,
+    `Std. Error` = std.error,
+    `Degrees of Freedom` = df,
+    `t Statistic` = statistic,
+    `Adjusted P-value` = adj.p.value
+  )
+bonferroni_table |>
+  kbl(
+    caption = "Bonferroni-Adjusted Pairwise Comparisons",
+    digits = 4,
+    booktabs = TRUE
+  ) |>
+  kable_styling(
+    latex_options = "hold_position",
+    full_width = FALSE
+  )
 ```
 
 ## Confidence Intervals
 Confidence intervals are calculated for each pairwise comparison to estimate the magnitude and uncertainty of the treatment differences.
 
-```{r bon-confint}
-confint(bonferroni_results)
+```{r bon-confint, eval=TRUE}
+bonferroni_confint <- confint(bonferroni_results)
+
+confint_table <- bonferroni_confint
+
+confint_table <- confint_table |>
+
+  rename(
+    Contrast = contrast,
+    Estimate = estimate,
+    `Std. Error` = SE,
+    `Degrees of Freedom` = df,
+    `Lower 95% CI` = lower.CL,
+    `Upper 95% CI` = upper.CL
+  )
+
+knitr::kable(
+  confint_table,
+  caption = "Bonferroni-Adjusted 95% Confidence Intervals",
+  digits = 4,
+  booktabs = TRUE
+)
 ```
 
 ```{r save-data-bpc}
@@ -488,7 +583,7 @@ emm_table <- as.data.frame(emm)
 bonferroni_table <- as.data.frame(bonferroni_results)
 ```
 
-The Bonferroni-adjusted pairwise comparisons showed that participants made significantly more memory misses during the Rock Music condition than during the No Music condition (\(p = 0.0117\)). No statistically significant differences were observed between the No Music and Soft Music conditions (\(p = 0.5374\)) or between the Soft Music and Rock Music conditions (\(p = 0.3146\)).
+The Bonferroni-adjusted pairwise comparisons showed that participants made significantly more memory misses during the Rock Music condition than during the No Music condition ($p = 0.0117$). No statistically significant differences were observed between the No Music and Soft Music conditions ($p = 0.5374$) or between the Soft Music and Rock Music conditions ($p = 0.3146$).
 
 These findings are consistent with the exploratory analysis. The boxplot suggested that the Rock Music condition produced the highest number of memory misses, and the estimated marginal means showed that Rock Music had the highest adjusted mean (12.47 misses). The Bonferroni-adjusted comparisons confirmed that this difference was statistically significant only when compared with the No Music condition.
 
@@ -496,12 +591,16 @@ These findings are consistent with the exploratory analysis. The boxplot suggest
 
 Before interpreting the results of the RCBD ANOVA, it is important to verify that the model assumptions are reasonably satisfied. Diagnostic plots and a Shapiro-Wilk normality test are used to assess the validity of the model.
 
-```{r model-diagnostics, fig.cap="RCBD Diagnostic Plots"}
+```{r model-diagnostics, fig.cap="RCBD Diagnostic Plots", fig.pos="H"}
+
+oldpar <- par(no.readonly = TRUE)
+
 par(mfrow = c(2, 2))
 
 plot(rcbd_model)
 
-par(mfrow = c(1, 1))
+par(oldpar)
+
 ```
 
 The diagnostic plots do not indicate any major violations of the RCBD ANOVA assumptions. The residuals appear to be randomly distributed with no obvious patterns, the Normal Q-Q plot suggests that the residuals are approximately normally distributed, and no influential outliers or substantial departures from constant variance were observed.
@@ -510,17 +609,23 @@ The diagnostic plots do not indicate any major violations of the RCBD ANOVA assu
 
 As a formal assessment of the normality assumption, a Shapiro-Wilk test is performed on the model residuals.
 ```{r shapiro-test}
-shapiro_table <- tidy(shapiro.test(residuals(rcbd_model)))
+shapiro_results <- shapiro.test(residuals(rcbd_model))
+
+shapiro_table <- tibble(
+  'Shapiro-Wilk Statistic (W)' = round(shapiro_results$statistic, 4),
+  'P-value' = round(shapiro_results$p.value, 4)
+)
 
 shapiro_table |>
-  gt() |>
-  tab_header(
-    title = md("**Table 4**"),
-    subtitle = "Shapiro-Wilk Normality Test"
+  kbl(
+    caption = "Shapiro-Wilk Normality Test",
+    digits = 4,
+    booktabs = TRUE
   ) |>
-  fmt_number(
-    decimals = 4
-  ) 
+  kable_styling(
+    latex_options = "hold_position",
+    full_width = FALSE
+  )
 ```
 
 The Shapiro-Wilk test did not detect a statistically significant departure from normality ($p > 0.05$). Therefore, the residuals were considered approximately normally distributed, supporting the assumptions of the RCBD ANOVA.

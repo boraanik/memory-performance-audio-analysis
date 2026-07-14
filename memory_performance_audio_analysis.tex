@@ -37,6 +37,17 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
 \newsavebox\pandoc@box
@@ -70,28 +81,65 @@
 \usepackage[normalem]{ulem}
 \usepackage{makecell}
 \usepackage{xcolor}
-\usepackage{caption}
-\usepackage{anyfontsize}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={Memory Performance Under Varying Audio Conditions},
-  pdfauthor={Bora Anik},
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
-\title{Memory Performance Under Varying Audio Conditions}
-\author{Bora Anik}
-\date{2026-04-15}
+\author{}
+\date{\vspace{-2.5em}}
 
 \begin{document}
-\maketitle
 
-{
-\setcounter{tocdepth}{2}
+\thispagestyle{empty}
+
+\vspace*{2cm}
+
+\begin{center}
+
+{\Huge\bfseries Memory Performance Under\\[0.4cm]
+Varying Audio Conditions}
+
+\vspace{1cm}
+
+{\Large Experimental Design and Statistical Analysis Report}
+
+\vspace{2cm}
+
+\rule{0.8\textwidth}{0.5pt}
+
+\vspace{1.5cm}
+
+{\Large Bora Anik}
+
+\vspace{0.3cm}
+
+Bachelor of Arts in Mathematics
+
+York University
+
+\vspace{2cm}
+
+\textbf{Prepared using}
+
+\vspace{0.3cm}
+
+R • R Markdown • tidyverse • ggplot2 • emmeans
+
+\vfill
+
+April 2026
+
+\end{center}
+
+\newpage
+
 \tableofcontents
-}
+
+\newpage
+
 \section{Introduction}\label{introduction}
 
 Understanding how environmental factors influence cognitive performance
@@ -171,10 +219,10 @@ consisting of 12 cards. The objective was to match all card pairs while
 minimizing the number of incorrect selections (misses). The same game
 was used for every participant throughout the experiment.
 
-\textbf{Memory Game:} \textgreater{}
+\textbf{Memory Game:}
 \url{https://www.helpfulgames.com/subjects/brain-training/memory.html}
-\textgreater{} All conditions for the game attempts are completed using
-the \textbf{24-card Puzzle}.
+All conditions for the game attempts are completed using the
+\textbf{24-card Puzzle}.
 
 \subsubsection{Audio Conditions}\label{audio-conditions}
 
@@ -193,9 +241,9 @@ Three listening conditions were evaluated:
 All participants listened to the same audio recordings for the Soft
 Music and Rock Music conditions.
 
-\textbf{Soft Music} \url{https://www.youtube.com/watch?v=KUwv5dpdj4Q}
+\textbf{Soft Music}: \url{https://www.youtube.com/watch?v=KUwv5dpdj4Q}
 
-\textbf{Rock Music} \url{https://www.youtube.com/watch?v=RDMuGhXYIG4}
+\textbf{Rock Music}: \url{https://www.youtube.com/watch?v=RDMuGhXYIG4}
 
 \subsubsection{Randomization Procedure}\label{randomization-procedure}
 
@@ -663,31 +711,72 @@ Rock Music & 12.466667 & 0.9013329 & 58 & 13.831367 & 0\\
 \end{tabular}
 \end{table}
 
-\begin{verbatim}
-##  contrast                estimate   SE df t.ratio p.value
-##  No Music - Soft Music      -1.73 1.27 58  -1.360  0.5374
-##  No Music - Rock Music      -3.83 1.27 58  -3.007  0.0117
-##  Soft Music - Rock Music    -2.10 1.27 58  -1.647  0.3146
-## 
-## Results are averaged over the levels of: participant 
-## P value adjustment: bonferroni method for 3 tests
-\end{verbatim}
+\begin{table}[!h]
+\centering
+\caption{\label{tab:bonferroni-pairwise-comparison}Bonferroni-Adjusted Pairwise Comparisons}
+\centering
+\begin{tabular}[t]{lrrrrr}
+\toprule
+Contrast & Estimate & Std. Error & Degrees of Freedom & t Statistic & Adjusted P-value\\
+\midrule
+No Music - Soft Music & -1.7333 & 1.2747 & 58 & -1.3598 & 0.5374\\
+No Music - Rock Music & -3.8333 & 1.2747 & 58 & -3.0073 & 0.0117\\
+Soft Music - Rock Music & -2.1000 & 1.2747 & 58 & -1.6475 & 0.3146\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Confidence Intervals}\label{confidence-intervals}
 
 Confidence intervals are calculated for each pairwise comparison to
 estimate the magnitude and uncertainty of the treatment differences.
 
-\begin{verbatim}
-##  contrast                estimate   SE df lower.CL upper.CL
-##  No Music - Soft Music      -1.73 1.27 58    -4.88    1.409
-##  No Music - Rock Music      -3.83 1.27 58    -6.98   -0.691
-##  Soft Music - Rock Music    -2.10 1.27 58    -5.24    1.043
-## 
-## Results are averaged over the levels of: participant 
-## Confidence level used: 0.95 
-## Conf-level adjustment: bonferroni method for 3 estimates
-\end{verbatim}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2697}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1011}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1236}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2135}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1461}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1461}}@{}}
+\caption{Bonferroni-Adjusted 95\% Confidence Intervals}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Std. Error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Degrees of Freedom
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower 95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Upper 95\% CI
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Std. Error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Degrees of Freedom
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower 95\% CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Upper 95\% CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+No Music - Soft Music & -1.7333 & 1.2747 & 58 & -4.8759 & 1.4093 \\
+No Music - Rock Music & -3.8333 & 1.2747 & 58 & -6.9759 & -0.6907 \\
+Soft Music - Rock Music & -2.1000 & 1.2747 & 58 & -5.2426 & 1.0426 \\
+\end{longtable}
 
 The Bonferroni-adjusted pairwise comparisons showed that participants
 made significantly more memory misses during the Rock Music condition
@@ -727,19 +816,17 @@ substantial departures from constant variance were observed.
 As a formal assessment of the normality assumption, a Shapiro-Wilk test
 is performed on the model residuals.
 
-\begin{table}[t]
-\caption*{
-{\fontsize{20}{25}\selectfont  \textbf{Table 4}\fontsize{12}{15}\selectfont } \\ 
-{\fontsize{14}{17}\selectfont  Shapiro-Wilk Normality Test\fontsize{12}{15}\selectfont }
-} 
-\fontsize{12.0pt}{14.0pt}\selectfont
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrl}
+\begin{table}[!h]
+\centering
+\caption{\label{tab:shapiro-test}Shapiro-Wilk Normality Test}
+\centering
+\begin{tabular}[t]{rr}
 \toprule
-statistic & p.value & method \\ 
-\midrule\addlinespace[2.5pt]
-0.9746 & 0.0744 & Shapiro-Wilk normality test \\ 
+Shapiro-Wilk Statistic (W) & P-value\\
+\midrule
+0.9746 & 0.0744\\
 \bottomrule
-\end{tabular*}
+\end{tabular}
 \end{table}
 
 The Shapiro-Wilk test did not detect a statistically significant
@@ -850,19 +937,19 @@ that are widely used in data analytics and experimental research.
 ## [17] tibble_3.3.1       ggplot2_4.0.1      tidyverse_2.0.0   
 ## 
 ## loaded via a namespace (and not attached):
-##  [1] gtable_0.3.6       xfun_0.55          insight_1.5.2      tzdb_0.5.0        
-##  [5] vctrs_0.7.3        tools_4.5.2        generics_0.1.4     pkgconfig_2.0.3   
-##  [9] RColorBrewer_1.1-3 S7_0.2.1           lifecycle_1.0.5    compiler_4.5.2    
-## [13] farver_2.1.2       textshaping_1.0.5  tinytex_0.58       snakecase_0.11.1  
-## [17] litedown_0.10      htmltools_0.5.9    yaml_2.3.12        pillar_1.11.1     
-## [21] commonmark_2.0.0   tidyselect_1.2.1   digest_0.6.39      mvtnorm_1.3-3     
-## [25] stringi_1.8.7      labeling_0.4.3     rprojroot_2.1.1    fastmap_1.2.0     
-## [29] grid_4.5.2         cli_3.6.5          magrittr_2.0.4     utf8_1.2.6        
-## [33] withr_3.0.2        scales_1.4.0       backports_1.5.0    estimability_2.0.0
-## [37] timechange_0.4.0   rmarkdown_2.30     cellranger_1.1.0   ragg_1.5.2        
-## [41] hms_1.1.4          evaluate_1.0.5     viridisLite_0.4.2  markdown_2.0      
-## [45] rlang_1.2.0        glue_1.8.0         xml2_1.5.2         svglite_2.2.2     
-## [49] rstudioapi_0.18.0  R6_2.6.1           systemfonts_1.3.2  fs_1.6.6
+##  [1] utf8_1.2.6         generics_0.1.4     xml2_1.5.2         stringi_1.8.7     
+##  [5] hms_1.1.4          digest_0.6.39      magrittr_2.0.4     evaluate_1.0.5    
+##  [9] grid_4.5.2         timechange_0.4.0   estimability_2.0.0 RColorBrewer_1.1-3
+## [13] mvtnorm_1.3-3      fastmap_1.2.0      cellranger_1.1.0   rprojroot_2.1.1   
+## [17] backports_1.5.0    tinytex_0.58       viridisLite_0.4.2  scales_1.4.0      
+## [21] textshaping_1.0.5  cli_3.6.5          rlang_1.2.0        withr_3.0.2       
+## [25] yaml_2.3.12        tools_4.5.2        tzdb_0.5.0         vctrs_0.7.3       
+## [29] R6_2.6.1           lifecycle_1.0.5    snakecase_0.11.1   fs_1.6.6          
+## [33] ragg_1.5.2         insight_1.5.2      pkgconfig_2.0.3    pillar_1.11.1     
+## [37] gtable_0.3.6       glue_1.8.0         systemfonts_1.3.2  xfun_0.55         
+## [41] tidyselect_1.2.1   rstudioapi_0.18.0  farver_2.1.2       htmltools_0.5.9   
+## [45] labeling_0.4.3     svglite_2.2.2      rmarkdown_2.30     compiler_4.5.2    
+## [49] S7_0.2.1
 \end{verbatim}
 
 \end{document}
