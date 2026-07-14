@@ -118,7 +118,7 @@ The statistical analysis identified several notable findings regarding the relat
 
 - A **Randomized Complete Block Design (RCBD) ANOVA** found a statistically significant effect of background audio on memory performance (**F(2, 58) = 4.536, p = 0.0148**).
 
-- **Participant variability** was also highly significant (**F(29, 58) = 3.248, p < 0.001**), demonstrating substantial differences in baseline memory ability between individuals and supporting the use of a blocked experimental design.
+- **Participant variability** was also highly significant (**F(29, 58) = 4.536, p < 0.001**), demonstrating substantial differences in baseline memory ability between individuals and supporting the use of a blocked experimental design.
 
 - **Bonferroni-adjusted pairwise comparisons** showed that participants made significantly more memory errors while listening to **Rock Music** compared with **No Music** (**p = 0.0117**).
 
@@ -151,6 +151,15 @@ This project was developed using **R (Version 4.x)** and **Rstudio (Version 2026
 git clone https://github.com/boraanik/memory-performance-audio-analysis.git
 ```
 
+Open the project
+
+Run
+
+renv::restore()
+
+Open memory_performance_audio_analysis.Rmd
+
+Knit
 ### Install Required Packages
 The project uses the following R packages:
 - tidyverse
