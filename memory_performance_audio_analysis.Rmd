@@ -1,66 +1,19 @@
 ---
-title: ""
-author: ""
-date: ""
+title: "Memory Performance Under Varying Audio Conditions"
+author: "Bora Anik"
+date: "2026-04-15"
 output:
-  pdf_document:
-    toc: false
-    number_sections: true
-    keep_tex: true 
 
   html_document:
     toc: true
     toc_float: true
     number_sections: true
     theme: cosmo
+  pdf_document:
+    toc: false
+    number_sections: true
+    keep_tex: true 
 ---
-
-\thispagestyle{empty}
-
-\vspace*{2cm}
-
-\begin{center}
-
-{\Huge\bfseries Memory Performance Under\\[0.4cm]
-Varying Audio Conditions}
-
-\vspace{1cm}
-
-{\Large Experimental Design and Statistical Analysis Report}
-
-\vspace{2cm}
-
-\rule{0.8\textwidth}{0.5pt}
-
-\vspace{1.5cm}
-
-{\Large Bora Anik}
-
-\vspace{0.3cm}
-
-Bachelor of Arts in Mathematics
-
-York University
-
-\vspace{2cm}
-
-\textbf{Prepared using}
-
-\vspace{0.3cm}
-
-R • R Markdown • tidyverse • ggplot2 • emmeans
-
-\vfill
-
-April 2026
-
-\end{center}
-
-\newpage
-
-\tableofcontents
-
-\newpage
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(
@@ -102,6 +55,7 @@ Participants completed a standardized online memory-matching game consisting of 
 
 **Memory Game:**
 <https://www.helpfulgames.com/subjects/brain-training/memory.html>
+
 All conditions for the game attempts are completed using the **24-card Puzzle**.
 
 ### Audio Conditions
