@@ -3,16 +3,16 @@ title: "Memory Performance Under Varying Audio Conditions"
 author: "Bora Anik"
 date: "2026-04-15"
 output:
+  pdf_document:
+    toc: false
+    number_sections: true
+    keep_tex: true 
 
   html_document:
     toc: true
     toc_float: true
     number_sections: true
     theme: cosmo
-  pdf_document:
-    toc: false
-    number_sections: true
-    keep_tex: true 
 ---
 
 ```{r setup, include=FALSE}
@@ -540,6 +540,8 @@ bonferroni_table <- as.data.frame(bonferroni_results)
 The Bonferroni-adjusted pairwise comparisons showed that participants made significantly more memory misses during the Rock Music condition than during the No Music condition ($p = 0.0117$). No statistically significant differences were observed between the No Music and Soft Music conditions ($p = 0.5374$) or between the Soft Music and Rock Music conditions ($p = 0.3146$).
 
 These findings are consistent with the exploratory analysis. The boxplot suggested that the Rock Music condition produced the highest number of memory misses, and the estimated marginal means showed that Rock Music had the highest adjusted mean (12.47 misses). The Bonferroni-adjusted comparisons confirmed that this difference was statistically significant only when compared with the No Music condition.
+
+\newpage
 
 # Model Diagnostics
 

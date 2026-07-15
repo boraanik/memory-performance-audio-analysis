@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  14 JUL 2026 11:27
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.22)  15 JUL 2026 11:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -483,7 +483,7 @@ File: bkm-pdftex.def 2023-12-10 v1.31 bookmark driver for pdfTeX and luaTeX (HO
 )) (/usr/local/texlive/2026/texmf-dist/tex/latex/xurl/xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
 )
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 94
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 97
 .
 (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -493,24 +493,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (./memory_performance_audio_analysis.aux)
 \openout1 = `memory_performance_audio_analysis.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 94.
-LaTeX Font Info:    ... okay on input line 94.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 94.
-LaTeX Font Info:    ... okay on input line 94.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 94.
-LaTeX Font Info:    ... okay on input line 94.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 94.
-LaTeX Font Info:    ... okay on input line 94.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 94.
-LaTeX Font Info:    ... okay on input line 94.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 94.
-LaTeX Font Info:    ... okay on input line 94.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 94.
-LaTeX Font Info:    ... okay on input line 94.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 94.
-LaTeX Font Info:    ... okay on input line 94.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 94.
-LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 97.
+LaTeX Font Info:    ... okay on input line 97.
 (/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count334
@@ -566,13 +566,13 @@ e
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \microtypecontext on input line 94.
-Package microtype Info: Applying patch `item' on input line 94.
-Package microtype Info: Applying patch `toc' on input line 94.
-Package microtype Info: Applying patch `eqnum' on input line 94.
-Package microtype Info: Applying patch `footnote' on input line 94.
-Package microtype Info: Applying patch `verbatim' on input line 94.
-LaTeX Info: Redefining \microtypesetup on input line 94.
+LaTeX Info: Redefining \microtypecontext on input line 97.
+Package microtype Info: Applying patch `item' on input line 97.
+Package microtype Info: Applying patch `toc' on input line 97.
+Package microtype Info: Applying patch `eqnum' on input line 97.
+Package microtype Info: Applying patch `footnote' on input line 97.
+Package microtype Info: Applying patch `verbatim' on input line 97.
+LaTeX Info: Redefining \microtypesetup on input line 97.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using protrusion set `basicmath'.
@@ -587,230 +587,220 @@ Package microtype Info: No adjustment of character kerning.
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 94.
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
-29.
-(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
-File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [1
-
-{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
-al/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/usr/local/texlive/202
-6/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}] (./memory_performance_audio_analys
-is.toc
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 4
-.
+Package hyperref Info: Link coloring OFF on input line 97.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 9
+9.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 4
-.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 9
+9.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-4.
+99.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-4.
+99.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 4.
+(Font)              <12> on input line 99.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 4.
+(Font)              <8> on input line 99.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 4.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 4.
+(Font)              <6> on input line 99.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 99.
+
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 4.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 99.
+
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/usr/local/texlive/2026/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
-))
-\tf@toc=\write3
-\openout3 = `memory_performance_audio_analysis.toc'.
+) [1
 
-[2] [3]
+{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/loc
+al/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 180.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 180.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 180.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
+92.
+(/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ts1lmr.fd
+File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
-89.
+46.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [4]
-Overfull \hbox (13.24358pt too wide) in paragraph at lines 355--355
+) [2{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+Overfull \hbox (13.24358pt too wide) in paragraph at lines 312--312
 []\T1/lmtt/m/n/10 ##  [2] "i_understand_this_is_short_class_experiment_and_i_vo
 luntarily_agree_to_participate"[] 
  []
 
 
-Overfull \hbox (76.2434pt too wide) in paragraph at lines 355--355
+Overfull \hbox (76.2434pt too wide) in paragraph at lines 312--312
 []\T1/lmtt/m/n/10 ## [11] "any_issues_during_the_experiment_example_prompt_inte
 rruptions_technical_issues_or_distractions"[] 
  []
 
 
-Overfull \hbox (149.74318pt too wide) in paragraph at lines 375--375
+Overfull \hbox (149.74318pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ Timestamp                                               
                                                  <dttm> ~[] 
  []
 
+[3]
 LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 
-375.
+332.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/lm/ts1lmtt.fd
 File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 I understand this is s
 hort class experiment and I voluntarily agree to participate.\TS1/lmtt/m/n/10 `
                     \T1/lmtt/m/n/10 <chr> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 Please choose your ran
 dom order.\TS1/lmtt/m/n/10 `                                                   
                     \T1/lmtt/m/n/10 <chr> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 No Music -- Misses\n\n
 Example: 12\TS1/lmtt/m/n/10 `                                                  
                     \T1/lmtt/m/n/10 <dbl> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 No Music -- Moves\n\nE
 xample: 28\TS1/lmtt/m/n/10 `                                                   
                     \T1/lmtt/m/n/10 <dbl> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 Soft Music -- Misses\n
 \nExample: 12\TS1/lmtt/m/n/10 `                                                
                     \T1/lmtt/m/n/10 <dbl> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 Soft Music -- Moves\n\
 nExample: 28\TS1/lmtt/m/n/10 `                                                 
                     \T1/lmtt/m/n/10 <dbl> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 Rock Music -- Misses\n
 \nExample: 12\TS1/lmtt/m/n/10 `                                                
                     \T1/lmtt/m/n/10 <dbl> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 Rock Music -- Moves\n\
 nExample: 28\TS1/lmtt/m/n/10 `                                                 
                     \T1/lmtt/m/n/10 <dbl> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 Did you use headphones
  or speakers?\TS1/lmtt/m/n/10 `                                                
                     \T1/lmtt/m/n/10 <chr> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 Any issues during the 
 experiment?\n\nExample prompt: Interruptions, technical issues, or distractions
 .\TS1/lmtt/m/n/10 ` \T1/lmtt/m/n/10 <chr> ~[] 
  []
 
-[5]
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 Age Group\TS1/lmtt/m/n
 /10 `                                                                          
                     \T1/lmtt/m/n/10 <chr> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ Gender                                                  
                                                  <chr> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 Are you a Music Lover 
 or a Non-Music Lover?\TS1/lmtt/m/n/10 `                                        
                     \T1/lmtt/m/n/10 <chr> ~[] 
  []
 
 
-Overfull \hbox (144.4932pt too wide) in paragraph at lines 375--375
+Overfull \hbox (144.4932pt too wide) in paragraph at lines 332--332
 []\T1/lmtt/m/n/10 ## $ \TS1/lmtt/m/n/10 `\T1/lmtt/m/n/10 Column 13\TS1/lmtt/m/n
 /10 `                                                                          
                     \T1/lmtt/m/n/10 <lgl> ~[] 
  []
 
-[6] [7]
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-[8]
+[4] [5] [6]
 <memory_performance_audio_analysis_files/figure-latex/boxplot-misses-1.pdf, id=
-112, 568.1225pt x 349.305pt>
+65, 568.1225pt x 349.305pt>
 File: memory_performance_audio_analysis_files/figure-latex/boxplot-misses-1.pdf
  Graphic file (type pdf)
 <use memory_performance_audio_analysis_files/figure-latex/boxplot-misses-1.pdf>
 
 Package pdftex.def Info: memory_performance_audio_analysis_files/figure-latex/b
-oxplot-misses-1.pdf  used on input line 612.
+oxplot-misses-1.pdf  used on input line 569.
 (pdftex.def)             Requested size: 568.1211pt x 349.30414pt.
-[9 <./memory_performance_audio_analysis_files/figure-latex/boxplot-misses-1.pdf
->]
+[7]
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-[10{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/l
-ocal/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}]
+[8{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/lo
+cal/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc} <./memory_performance
+_audio_analysis_files/figure-latex/boxplot-misses-1.pdf>] [9] [10]
 <memory_performance_audio_analysis_files/figure-latex/model-diagnostics-1.pdf, 
-id=140, 445.665pt x 286.06876pt>
+id=109, 445.665pt x 286.06876pt>
 File: memory_performance_audio_analysis_files/figure-latex/model-diagnostics-1.
 pdf Graphic file (type pdf)
 <use memory_performance_audio_analysis_files/figure-latex/model-diagnostics-1.p
 df>
 Package pdftex.def Info: memory_performance_audio_analysis_files/figure-latex/m
-odel-diagnostics-1.pdf  used on input line 805.
+odel-diagnostics-1.pdf  used on input line 764.
 (pdftex.def)             Requested size: 445.66391pt x 286.06805pt.
-
-Overfull \vbox (192.3318pt too high) has occurred while \output is active []
-
 [11 <./memory_performance_audio_analysis_files/figure-latex/model-diagnostics-1
-.pdf>] [12]
-Overfull \hbox (170.74312pt too wide) in paragraph at lines 954--954
+.pdf>]
+Overfull \hbox (170.74312pt too wide) in paragraph at lines 913--913
 []\T1/lmtt/m/n/10 ## BLAS:   /System/Library/Frameworks/Accelerate.framework/Ve
 rsions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib[] 
  []
 
-
-Overfull \hbox (139.24321pt too wide) in paragraph at lines 954--954
+[12]
+Overfull \hbox (139.24321pt too wide) in paragraph at lines 913--913
 []\T1/lmtt/m/n/10 ## LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64
 /Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1[] 
  []
@@ -822,25 +812,26 @@ L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 15001 strings out of 467525
- 237588 string characters out of 5418982
- 714420 words of memory out of 5000000
- 43451 multiletter control sequences out of 15000+600000
- 677030 words of font info for 133 fonts, out of 8000000 for 9000
+ 15043 strings out of 467525
+ 238073 string characters out of 5418982
+ 720887 words of memory out of 5000000
+ 43481 multiletter control sequences out of 15000+600000
+ 686356 words of font info for 151 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 83i,9n,93p,1506b,713s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 83i,9n,93p,1506b,693s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/lo
 cal/texlive/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texliv
 e/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2026/tex
 mf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/2026/texmf-dist/fon
 ts/type1/public/lm/lmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/pu
 blic/lm/lmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr
-7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
-Output written on memory_performance_audio_analysis.pdf (13 pages, 268351 bytes
+17.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr
+/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
+Output written on memory_performance_audio_analysis.pdf (13 pages, 286064 bytes
 ).
 PDF statistics:
- 310 PDF objects out of 1000 (max. 8388607)
- 266 compressed objects within 3 object streams
- 59 named destinations out of 1000 (max. 500000)
- 28899 words of extra memory for PDF output out of 29859 (max. 10000000)
+ 287 PDF objects out of 1000 (max. 8388607)
+ 241 compressed objects within 3 object streams
+ 58 named destinations out of 1000 (max. 500000)
+ 32995 words of extra memory for PDF output out of 35830 (max. 10000000)
 
